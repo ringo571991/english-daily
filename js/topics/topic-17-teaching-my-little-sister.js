@@ -1,0 +1,100 @@
+// Topic 17 · Teaching My Little Sister (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 17,
+  title: 'Teaching My Little Sister',
+  icon: '🧑‍🏫',
+  sticker: '🌟',
+  words: [
+    { emoji: '🌈', text: 'colors' },
+    { emoji: '🔢', text: 'numbers' },
+    { emoji: '🔤', text: 'the alphabet' },
+    { emoji: '✏️', text: 'draw a picture' },
+    { emoji: '🖍️', text: 'color a picture' },
+    { emoji: '⭕', text: 'draw a circle' },
+    { emoji: '👟', text: 'tie her shoes' },
+    { emoji: '🪥', text: 'brush her teeth' },
+    { emoji: '🧼', text: 'wash her hands' },
+    { emoji: '📖', text: 'read a book' },
+    { emoji: '🎵', text: 'sing a song' },
+    { emoji: '👏', text: 'Well done!' },
+    { emoji: '👍', text: 'Good job!' },
+  ],
+  sentences: [
+    {
+      before: 'I teach my little sister', after: '.',
+      options: [{ emoji: '🌈', text: 'colors' }, { emoji: '🔢', text: 'numbers' }, { emoji: '🔤', text: 'the alphabet' }, { emoji: '🎵', text: 'songs' }],
+    },
+    {
+      before: 'I teach her how to', after: '.',
+      options: [{ emoji: '🐱', text: 'draw a cat' }, { emoji: '👟', text: 'tie her shoes' }, { emoji: '🪥', text: 'brush her teeth' }, { emoji: '🧼', text: 'wash her hands' }, { emoji: '🔟', text: 'count to ten' }],
+    },
+    {
+      before: 'Look! This is', after: '.',
+      options: [{ emoji: '🔴', text: 'red' }, { emoji: '🔵', text: 'blue' }, { emoji: '🟡', text: 'yellow' }, { emoji: '🟢', text: 'green' }],
+    },
+    {
+      before: 'She can', after: 'now.',
+      options: [{ emoji: '🔟', text: 'count to ten' }, { emoji: '🌈', text: 'say the colors' }, { emoji: '⭕', text: 'draw a circle' }, { emoji: '🧼', text: 'wash her hands' }],
+    },
+    {
+      before: "She can't", after: 'yet.',
+      options: [{ emoji: '📖', text: 'read' }, { emoji: '✍️', text: 'write her name' }, { emoji: '👟', text: 'tie her shoes' }, { emoji: '🚲', text: 'ride a bike' }],
+    },
+    {
+      before: "Let's", after: 'together!',
+      options: [{ emoji: '🔢', text: 'count' }, { emoji: '🖍️', text: 'draw' }, { emoji: '🎵', text: 'sing' }, { emoji: '📖', text: 'read' }],
+    },
+  ],
+  questions: [
+    { ask: 'What do you teach your little sister?', answer: 'I teach her …' },
+    { ask: 'Can she count to ten?', answer: "Yes, she can. / No, she can't." },
+    { ask: 'What color is this?', answer: "It's …" },
+    { ask: 'What can she do now?', answer: 'She can … now.' },
+    { ask: "What can't she do yet?", answer: "She can't … yet." },
+    { ask: 'What do you say when she does it right?', answer: 'I say "Good job!" / "Well done!"' },
+  ],
+  orders: [
+    {
+      title: 'Teaching her to brush her teeth',
+      steps: [
+        { emoji: '🪥', text: 'Give my little sister her toothbrush' },
+        { emoji: '🧴', text: 'Put a little toothpaste on it' },
+        { emoji: '😁', text: 'Show her how to brush the front teeth' },
+        { emoji: '🦷', text: 'Help her brush the back teeth too' },
+        { emoji: '💦', text: 'Spit out the toothpaste' },
+        { emoji: '🥤', text: 'Rinse her mouth with water' },
+        { emoji: '🚰', text: 'Wash the toothbrush and put it back in the cup' },
+        { emoji: '✋', text: 'Last, say "Good job!" and give her a high five' },
+      ],
+    },
+    {
+      title: 'Teaching her to tie her shoes',
+      steps: [
+        { emoji: '👟', text: 'Put on her shoes' },
+        { emoji: '✖️', text: 'Cross the two laces' },
+        { emoji: '🔁', text: 'Tuck one lace under and pull it tight' },
+        { emoji: '🐰', text: 'Make a bunny ear with one lace' },
+        { emoji: '🐇', text: 'Make a second bunny ear with the other lace' },
+        { emoji: '❌', text: 'Cross the two bunny ears' },
+        { emoji: '🕳️', text: 'Push one bunny ear through the hole' },
+        { emoji: '💪', text: 'Pull both bunny ears tight' },
+        { emoji: '👏', text: 'Clap and say "Well done!"' },
+      ],
+    },
+  ],
+  myTurn: [
+    'I teach my little sister ___.',
+    'First, I show her how to ___.',
+    'Then, she tries to ___.',
+    'She can ___ now.',
+    "She can't ___ yet.",
+    'Finally, I say "___!"',
+  ],
+  tips: {
+    look: '"teach" là dạy, "her" là của em ấy: "tie her shoes" = buộc dây giày cho em. Bé hay nói nhầm "my shoes", nhắc bé đổi sang "her".',
+    sentence: '"She can… now" (giờ em làm được) và "She can\'t… yet" (em chưa làm được) là cặp câu rất hay dùng. Sau "can" động từ giữ nguyên, không thêm -s.',
+    ask: 'Cho bé làm "cô giáo" thật: bé dạy em gái một màu hoặc một số bằng tiếng Anh, bố mẹ hỏi lại em xem em nhớ chưa.',
+    play: 'Xếp các bước buộc dây giày xong, đưa bé một đôi giày có dây để làm thật theo từng bước, vừa làm vừa nói.',
+    myTurn: 'Bé kể theo First → Then → Finally. Bé thêm được chi tiết nhỏ như "a little toothpaste" là rất đáng khen.',
+  },
+};

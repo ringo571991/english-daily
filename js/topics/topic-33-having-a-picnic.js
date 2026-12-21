@@ -1,0 +1,101 @@
+// Topic 33 · Having a Picnic (Stage 3). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 33,
+  title: 'Having a Picnic',
+  icon: '🍉',
+  sticker: '🧺',
+  words: [
+    { emoji: '🧺', text: 'picnic basket' },
+    { emoji: '🟥', text: 'picnic blanket' },
+    { emoji: '🥪', text: 'sandwiches' },
+    { emoji: '🍙', text: 'rice balls' },
+    { emoji: '🍉', text: 'watermelon' },
+    { emoji: '🍇', text: 'grapes' },
+    { emoji: '🍪', text: 'biscuits' },
+    { emoji: '🧃', text: 'juice' },
+    { emoji: '🥢', text: 'chopsticks' },
+    { emoji: '🧻', text: 'napkins' },
+    { emoji: '🗑️', text: 'trash bag' },
+    { emoji: '👒', text: 'sunhat' },
+    { emoji: '🐜', text: 'ants' },
+  ],
+  sentences: [
+    {
+      before: 'We packed', after: 'in the picnic basket.',
+      options: [{ emoji: '🥪', text: 'sandwiches' }, { emoji: '🍙', text: 'rice balls' }, { emoji: '🍉', text: 'a watermelon' }, { emoji: '🍪', text: 'biscuits' }, { emoji: '🧃', text: 'some juice' }],
+    },
+    {
+      before: 'We had our picnic', after: '.',
+      options: [{ emoji: '🌳', text: 'under a big tree' }, { emoji: '🏞️', text: 'near the lake' }, { emoji: '🏖️', text: 'on the beach' }, { emoji: '🌼', text: 'in a field of flowers' }],
+    },
+    {
+      before: 'I would like', after: ', please.',
+      options: [{ emoji: '🍉', text: 'some watermelon' }, { emoji: '🥪', text: 'a sandwich' }, { emoji: '🍇', text: 'some grapes' }, { emoji: '🧃', text: 'some juice' }],
+    },
+    {
+      before: 'After lunch, we', after: '.',
+      options: [{ emoji: '🪁', text: 'flew a kite' }, { emoji: '⚽', text: 'played football' }, { emoji: '😴', text: 'had a nap' }, { emoji: '🎶', text: 'sang songs' }],
+    },
+    {
+      before: 'At the picnic, I liked', after: 'best.',
+      options: [{ emoji: '🍙', text: 'the rice balls' }, { emoji: '🍉', text: 'the watermelon' }, { emoji: '🥪', text: 'the sandwiches' }, { emoji: '🍪', text: 'the biscuits' }],
+    },
+    {
+      before: 'Oh no! There were', after: 'on our blanket!',
+      options: [{ emoji: '🐜', text: 'lots of ants' }, { emoji: '🐝', text: 'two bees' }, { emoji: '🍂', text: 'some leaves' }, { emoji: '🐦', text: 'some birds' }],
+    },
+  ],
+  questions: [
+    { ask: 'Where did you have your picnic?', answer: 'We had our picnic …' },
+    { ask: 'Who went with you?', answer: '… went with me.' },
+    { ask: 'What did you pack in the basket?', answer: 'We packed … and …' },
+    { ask: 'What would you like to eat at a picnic?', answer: 'I would like …' },
+    { ask: 'What did you do after lunch?', answer: 'After lunch, we …' },
+    { ask: 'What food did you like best?', answer: 'I liked … best.' },
+  ],
+  orders: [
+    {
+      title: 'Packing the picnic basket',
+      steps: [
+        { emoji: '📝', text: 'Make a food list with Mom' },
+        { emoji: '🧼', text: 'Then wash my hands' },
+        { emoji: '🥪', text: 'Help Mom make the sandwiches' },
+        { emoji: '🔪', text: 'Then ask Mom to cut the watermelon' },
+        { emoji: '📦', text: 'Put the food in boxes' },
+        { emoji: '🧺', text: 'Put the boxes and drinks into the picnic basket' },
+        { emoji: '🥢', text: 'Then put in the chopsticks and napkins' },
+        { emoji: '✅', text: 'Close the basket' },
+        { emoji: '🚗', text: 'Carry the basket to the car' },
+      ],
+    },
+    {
+      title: 'Our picnic in the park',
+      steps: [
+        { emoji: '🌳', text: 'Find a nice place under a tree' },
+        { emoji: '🟥', text: 'Put the blanket on the grass' },
+        { emoji: '🧺', text: 'Open the picnic basket' },
+        { emoji: '🧼', text: 'Take a wet wipe from the basket and clean my hands' },
+        { emoji: '🍙', text: 'Eat the rice balls and sandwiches' },
+        { emoji: '🍉', text: 'Eat the watermelon for dessert' },
+        { emoji: '⚽', text: 'Play games on the grass' },
+        { emoji: '🗑️', text: 'Put all the trash in the trash bag' },
+        { emoji: '🚗', text: 'Fold the blanket and carry everything to the car' },
+      ],
+    },
+  ],
+  myTurn: [
+    'Last Sunday, we had a picnic ___.',
+    'First, we packed ___ and ___.',
+    'Then, we went there by ___.',
+    'Next, we ate ___.',
+    'After that, I ___.',
+    'Finally, we cleaned up and ___.',
+  ],
+  tips: {
+    look: 'Trước buổi dã ngoại thật, cho bé tự xếp đồ vào giỏ và gọi tên từng món bằng tiếng Anh.',
+    sentence: '"I would like…" = "I\'d like…", cách xin lịch sự. "The best" là "ngon nhất / tốt nhất", bé dùng khi chọn món mình thích nhất.',
+    ask: 'Kể bằng quá khứ: pack → packed, have → had, eat → ate, go → went. Bé nói sai thì mẹ nhắc lại câu đúng, khen bé khi bé tự sửa.',
+    play: 'Thứ tự an toàn: dao là việc của người lớn ("Ask Mom to cut…"). Hỏi bé vì sao phải rửa tay trước khi làm bánh mì.',
+    myTurn: 'Dọn rác sau khi ăn là thói quen tốt. Khen bé khi bé tự nói "Finally, we cleaned up."',
+  },
+};

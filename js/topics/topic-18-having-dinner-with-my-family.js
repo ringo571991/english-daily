@@ -1,0 +1,100 @@
+// Topic 18 · Having Dinner with My Family (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 18,
+  title: 'Having Dinner with My Family',
+  icon: '🍲',
+  sticker: '🥢',
+  words: [
+    { emoji: '🍚', text: 'rice' },
+    { emoji: '🍲', text: 'soup' },
+    { emoji: '🐟', text: 'fried fish' },
+    { emoji: '🥓', text: 'fried pork' },
+    { emoji: '🍗', text: 'boiled chicken' },
+    { emoji: '🥬', text: 'boiled vegetables' },
+    { emoji: '🌯', text: 'spring rolls' },
+    { emoji: '🍶', text: 'fish sauce' },
+    { emoji: '🥢', text: 'chopsticks' },
+    { emoji: '🥣', text: 'bowl' },
+    { emoji: '🥄', text: 'spoon' },
+    { emoji: '🍉', text: 'watermelon' },
+    { emoji: '🍽️', text: 'set the table' },
+  ],
+  sentences: [
+    {
+      before: 'For dinner, we have', after: '.',
+      options: [{ emoji: '🐟', text: 'fried fish' }, { emoji: '🥓', text: 'fried pork' }, { emoji: '🥬', text: 'boiled vegetables' }, { emoji: '🍲', text: 'tomato soup' }, { emoji: '🌯', text: 'spring rolls' }],
+    },
+    {
+      before: "I'm putting the", after: 'on the table.',
+      options: [{ emoji: '🥢', text: 'chopsticks' }, { emoji: '🥣', text: 'bowls' }, { emoji: '🥄', text: 'spoons' }, { emoji: '🍶', text: 'fish sauce' }],
+    },
+    {
+      before: 'Please eat,', after: '.',
+      options: [{ emoji: '👴', text: 'Grandpa' }, { emoji: '👵', text: 'Grandma' }, { emoji: '👨', text: 'Dad' }, { emoji: '👩', text: 'Mom' }],
+    },
+    {
+      before: 'Can I have some more', after: ', please?',
+      options: [{ emoji: '🍚', text: 'rice' }, { emoji: '🍲', text: 'soup' }, { emoji: '🥓', text: 'fried pork' }, { emoji: '🌯', text: 'spring rolls' }],
+    },
+    {
+      before: 'I dip my', after: 'in fish sauce.',
+      options: [{ emoji: '🌯', text: 'spring roll' }, { emoji: '🥬', text: 'boiled vegetables' }, { emoji: '🍗', text: 'chicken' }, { emoji: '🐟', text: 'fish' }],
+    },
+    {
+      before: 'After dinner, I', after: '.',
+      options: [{ emoji: '🍽️', text: 'help clear the table' }, { emoji: '🧽', text: 'help wash the dishes' }, { emoji: '🍉', text: 'eat some fruit' }, { emoji: '📺', text: 'watch TV with my family' }],
+    },
+  ],
+  questions: [
+    { ask: 'Who do you have dinner with?', answer: 'I have dinner with …' },
+    { ask: 'What do you have for dinner tonight?', answer: 'We have … and …' },
+    { ask: 'What do you say before you eat?', answer: 'I say "Please eat, …"' },
+    { ask: 'How do you help at dinner time?', answer: 'I put the … on the table.' },
+    { ask: "What's your favorite dish?", answer: 'My favorite dish is …' },
+    { ask: 'What do you do after dinner?', answer: 'After dinner, I …' },
+  ],
+  orders: [
+    {
+      title: 'Setting the table',
+      steps: [
+        { emoji: '📣', text: 'Mom says, "Dinner is almost ready!"' },
+        { emoji: '🧽', text: 'Wipe the table, then wash my hands' },
+        { emoji: '🥣', text: 'Put a bowl for each person' },
+        { emoji: '🥢', text: 'Then put chopsticks next to each bowl' },
+        { emoji: '🍲', text: 'When the bowls are ready, help Mom carry the dishes' },
+        { emoji: '🍚', text: 'Then put rice in everyone\'s bowl' },
+        { emoji: '👴', text: 'Then invite Grandpa and Grandma to the table' },
+        { emoji: '📣', text: 'Finally, call Mom, Dad and my little sister to the table' },
+      ],
+    },
+    {
+      title: 'Dinner time',
+      steps: [
+        { emoji: '🪑', text: 'Sit down at the table' },
+        { emoji: '👴', text: 'Say "Please eat, Grandpa! Please eat, Grandma!"' },
+        { emoji: '👨', text: 'Then say "Please eat, Mom and Dad!" too' },
+        { emoji: '🍚', text: 'Eat my rice with fried fish and vegetables' },
+        { emoji: '🙋', text: 'Ask "Can I have some more rice, please?"' },
+        { emoji: '🥣', text: 'Finish everything in my bowl' },
+        { emoji: '🗣️', text: 'Say "I\'m finished. Please keep eating."' },
+        { emoji: '🍽️', text: 'Help clear the table' },
+        { emoji: '🍉', text: 'Then eat some fruit with my family' },
+      ],
+    },
+  ],
+  myTurn: [
+    'I have dinner with ___.',
+    'First, I help put ___ on the table.',
+    'Then, I say "Please eat, ___!"',
+    'Tonight we have ___ and ___.',
+    'My favorite dish is ___.',
+    'After dinner, I ___.',
+  ],
+  tips: {
+    look: '"fried pork" là thịt rang, "spring rolls" là nem rán, "fish sauce" là nước mắm, "dish" là món ăn. Bữa tối chỉ vào từng món và đố bé.',
+    sentence: '"Please eat, Grandpa." là câu mời cơm. Tập cho bé mời ông bà trước, rồi đến bố mẹ.',
+    ask: 'Hỏi ngay trong bữa ăn thật: "What\'s your favorite dish tonight?"',
+    play: 'Giao bé việc bày bát đũa mỗi tối, vừa làm vừa nói "I\'m putting the bowls on the table."',
+    myTurn: 'Sau bữa tối, cho bé kể lại bằng First → Then → After dinner. Kể được món ăn cụ thể là rất tốt.',
+  },
+};

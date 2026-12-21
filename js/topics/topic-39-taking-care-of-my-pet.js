@@ -1,0 +1,100 @@
+// Topic 39 · Taking Care of My Pet (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 39,
+  title: 'Taking Care of My Pet',
+  icon: '🐶',
+  sticker: '🦴',
+  words: [
+    { emoji: '🐕', text: 'dog' },
+    { emoji: '🐈', text: 'cat' },
+    { emoji: '🐠', text: 'goldfish' },
+    { emoji: '🐹', text: 'hamster' },
+    { emoji: '🦴', text: 'bone' },
+    { emoji: '🥣', text: 'pet food' },
+    { emoji: '💧', text: 'fresh water' },
+    { emoji: '🦮', text: 'walk the dog' },
+    { emoji: '🛁', text: 'give my dog a bath' },
+    { emoji: '🎾', text: 'play ball' },
+    { emoji: '🛏️', text: 'pet bed' },
+    { emoji: '🧹', text: 'clean the cage' },
+    { emoji: '🩺', text: 'the vet' },
+  ],
+  sentences: [
+    {
+      before: 'I have a', after: '.',
+      options: [{ emoji: '🐕', text: 'dog' }, { emoji: '🐈', text: 'cat' }, { emoji: '🐠', text: 'goldfish' }, { emoji: '🐹', text: 'hamster' }],
+    },
+    {
+      before: 'Every day, I', after: '.',
+      options: [{ emoji: '🥣', text: 'feed my pet' }, { emoji: '💧', text: 'give it fresh water' }, { emoji: '🦮', text: 'walk my dog' }, { emoji: '🎾', text: 'play with my pet' }],
+    },
+    {
+      before: 'My pet likes', after: '.',
+      options: [{ emoji: '🦴', text: 'bones' }, { emoji: '🐟', text: 'fish' }, { emoji: '🎾', text: 'playing with a ball' }, { emoji: '😴', text: 'sleeping' }],
+    },
+    {
+      before: "I'm", after: '.',
+      options: [{ emoji: '🥣', text: 'feeding my cat' }, { emoji: '🛁', text: 'washing my dog' }, { emoji: '🧹', text: 'cleaning the cage' }, { emoji: '🦮', text: 'walking my dog' }],
+    },
+    {
+      before: 'My pet is', after: '.',
+      options: [{ emoji: '🟤', text: 'brown' }, { emoji: '⚫', text: 'black' }, { emoji: '☁️', text: 'soft and fluffy' }, { emoji: '🥰', text: 'very cute' }],
+    },
+    {
+      before: 'My dog can', after: '.',
+      options: [{ emoji: '🏃', text: 'run fast' }, { emoji: '🎾', text: 'catch a ball' }, { emoji: '🔊', text: 'bark' }, { emoji: '🏊', text: 'swim' }],
+    },
+  ],
+  questions: [
+    { ask: 'Have you got a pet?', answer: "Yes, I have a … / No, I haven't. I'd like a …" },
+    { ask: 'What color is it?', answer: 'It is …' },
+    { ask: 'What does your pet eat?', answer: 'It eats …' },
+    { ask: 'What do you do for your pet every day?', answer: 'Every day, I …' },
+    { ask: 'What can your pet do?', answer: 'It can …' },
+    { ask: 'Who helps you take care of your pet?', answer: '… helps me.' },
+  ],
+  orders: [
+    {
+      title: 'Walking my dog',
+      steps: [
+        { emoji: '🗣️', text: 'Call my dog: "Come here!"' },
+        { emoji: '🐕', text: 'Put the lead on my dog' },
+        { emoji: '🚪', text: 'Go out with Mom and close the door' },
+        { emoji: '🛑', text: 'Stop and look before we cross the road' },
+        { emoji: '🌳', text: 'Cross the road and walk to the park' },
+        { emoji: '🎾', text: 'Throw the ball for my dog' },
+        { emoji: '🏠', text: 'Walk back home' },
+        { emoji: '🦮', text: 'Take the lead off my dog' },
+        { emoji: '🧼', text: 'Wash my hands' },
+      ],
+    },
+    {
+      title: 'Giving my dog a bath',
+      steps: [
+        { emoji: '🛁', text: 'Ask Mom to fill the bath with warm water' },
+        { emoji: '🐕', text: 'Put my dog in the bath' },
+        { emoji: '💧', text: "Make my dog's fur wet" },
+        { emoji: '🧴', text: 'Put some dog shampoo on its back' },
+        { emoji: '🧽', text: 'Rub the shampoo all over my dog' },
+        { emoji: '🚿', text: 'Wash off the shampoo' },
+        { emoji: '🙌', text: 'Lift my dog out of the bath' },
+        { emoji: '🤗', text: 'Dry my dog with a big towel' },
+        { emoji: '🦴', text: 'Give my dog a treat for being good' },
+      ],
+    },
+  ],
+  myTurn: [
+    'I have a ___. / I would like a ___.',
+    'My pet is ___ and ___.',
+    'Every day, I ___.',
+    'First, I ___. Then, I ___.',
+    'My pet likes ___.',
+  ],
+  tips: {
+    look: 'Nhà không nuôi thú cưng cũng được: dùng thú bông, cho bé "feed", "walk", "give a bath" cho thú bông và nói to từng việc.',
+    sentence: '"I\'m feeding my cat" là việc đang làm ngay lúc này. "Every day, I feed my pet" là việc làm hằng ngày. Cho bé nói cả hai kiểu.',
+    ask: 'Nếu bé chưa có thú cưng, hướng bé trả lời "No, I haven\'t. I\'d like a dog." rồi hỏi tiếp về con vật bé muốn nuôi.',
+    play: 'Đi dạo thật thì dừng ở mép đường và hỏi "What do we do now?" để bé nói "Stop and look". Vừa học tiếng Anh vừa nhớ an toàn giao thông.',
+    myTurn: 'Bé tả thú cưng bằng 2 tính từ, nối bằng "and": "My dog is brown and fluffy."',
+  },
+};

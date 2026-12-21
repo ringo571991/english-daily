@@ -1,0 +1,101 @@
+// Topic 13 · Making My Own Breakfast (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 13,
+  title: 'Making My Own Breakfast',
+  icon: '🥪',
+  sticker: '🥣',
+  words: [
+    { emoji: '🥚', text: 'egg' },
+    { emoji: '🍳', text: 'fried egg' },
+    { emoji: '🍞', text: 'bread' },
+    { emoji: '🥪', text: 'sandwich' },
+    { emoji: '🧀', text: 'cheese' },
+    { emoji: '🧈', text: 'butter' },
+    { emoji: '🍯', text: 'honey' },
+    { emoji: '🥣', text: 'cereal' },
+    { emoji: '🥛', text: 'milk' },
+    { emoji: '🍌', text: 'banana' },
+    { emoji: '🧂', text: 'salt' },
+    { emoji: '🍽️', text: 'plate' },
+    { emoji: '🥄', text: 'spoon' },
+  ],
+  sentences: [
+    {
+      before: "For breakfast, I'm making", after: '.',
+      options: [{ emoji: '🍳', text: 'a fried egg' }, { emoji: '🥪', text: 'a sandwich' }, { emoji: '🥣', text: 'a bowl of cereal' }, { emoji: '🍞', text: 'some toast' }],
+    },
+    {
+      before: 'I like', after: 'with my bread.',
+      options: [{ emoji: '🧀', text: 'cheese' }, { emoji: '🧈', text: 'butter' }, { emoji: '🍯', text: 'honey' }, { emoji: '🍳', text: 'a fried egg' }],
+    },
+    {
+      before: 'I can', after: 'by myself.',
+      options: [{ emoji: '🥣', text: 'pour the cereal' }, { emoji: '🥛', text: 'pour the milk' }, { emoji: '🍌', text: 'peel a banana' }, { emoji: '🧈', text: 'spread the butter' }],
+    },
+    {
+      before: 'Mom helps me', after: '.',
+      options: [{ emoji: '🔥', text: 'turn on the stove' }, { emoji: '🍳', text: 'fry the egg' }, { emoji: '🔪', text: 'cut the bread' }],
+    },
+    {
+      before: "I'm drinking", after: '.',
+      options: [{ emoji: '🥛', text: 'a glass of milk' }, { emoji: '🧃', text: 'some juice' }, { emoji: '💧', text: 'some water' }],
+    },
+    {
+      before: 'My breakfast is', after: '.',
+      options: [{ emoji: '😋', text: 'yummy' }, { emoji: '💪', text: 'healthy' }, { emoji: '✅', text: 'ready' }],
+    },
+  ],
+  questions: [
+    { ask: 'What are you making for breakfast?', answer: "I'm making …" },
+    { ask: 'What do you need?', answer: 'I need … and …' },
+    { ask: 'Can you fry an egg by yourself?', answer: "No, I can't. Mom helps me with the stove." },
+    { ask: 'What do you put on your bread?', answer: 'I put … on my bread.' },
+    { ask: 'What do you drink in the morning?', answer: 'I drink …' },
+    { ask: 'Do you like making breakfast?', answer: 'Yes, I do. I like making …' },
+  ],
+  orders: [
+    {
+      title: 'Frying an egg',
+      steps: [
+        { emoji: '🥚', text: 'Take an egg out of the fridge' },
+        { emoji: '🥣', text: 'Crack the egg into a bowl' },
+        { emoji: '🧂', text: 'Beat the egg with some salt' },
+        { emoji: '🍳', text: 'Put the pan on the stove' },
+        { emoji: '🔥', text: 'Turn on the stove with Mom and put some oil in the pan' },
+        { emoji: '⬇️', text: 'Pour the egg into the pan' },
+        { emoji: '⏳', text: 'Wait for the egg to cook' },
+        { emoji: '🔘', text: 'Turn off the stove' },
+        { emoji: '🍽️', text: 'Put the egg on a plate' },
+      ],
+    },
+    {
+      title: 'Making a cheese sandwich',
+      steps: [
+        { emoji: '🙌', text: 'Wash my hands first' },
+        { emoji: '🍞', text: 'Put two slices of bread on a plate' },
+        { emoji: '🧈', text: 'Spread some butter on one slice' },
+        { emoji: '🧀', text: 'Put a slice of cheese on the butter' },
+        { emoji: '🥒', text: 'Put some cucumber on the cheese' },
+        { emoji: '🥪', text: 'Put the other slice of bread on top' },
+        { emoji: '✋', text: 'Press the sandwich gently' },
+        { emoji: '🔪', text: 'Ask Mom to cut it in half' },
+        { emoji: '😋', text: 'Eat my sandwich' },
+      ],
+    },
+  ],
+  myTurn: [
+    "This morning, I'm making ___.",
+    'First, I take ___ out of the fridge.',
+    'Then, I ___.',
+    'Next, Mom helps me ___.',
+    'After that, I put it on ___.',
+    'Finally, I eat my breakfast with ___.',
+  ],
+  tips: {
+    look: '"fried egg" là trứng rán, "sandwich" là bánh mì kẹp, "cereal" là ngũ cốc ăn với sữa. Cho bé chạm vào đồ thật khi nói.',
+    sentence: '"by myself" là tự mình làm. Bé hay nói "pour milk", nhắc thêm "the": "pour the milk".',
+    ask: 'Sáng nào cũng hỏi "What are you having for breakfast?" để bé quen trả lời cả câu.',
+    play: 'Rán trứng: bé làm cùng bố mẹ, người lớn bật và tắt bếp. Vừa làm vừa nói từng bước như trong trò.',
+    myTurn: 'Sáng cuối tuần cho bé tự làm sandwich hoặc bát ngũ cốc, rồi kể lại bằng First → Then → Finally.',
+  },
+};

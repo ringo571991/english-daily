@@ -1,0 +1,100 @@
+// Topic 7 · Helping Mom Clean the House (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 7,
+  title: 'Helping Mom Clean the House',
+  icon: '🧽',
+  sticker: '🏡',
+  words: [
+    { emoji: '🧹', text: 'sweep the floor' },
+    { emoji: '🪣', text: 'mop the floor' },
+    { emoji: '🧽', text: 'wipe the table' },
+    { emoji: '🪟', text: 'clean the windows' },
+    { emoji: '🪶', text: 'dust the shelves' },
+    { emoji: '🗑️', text: 'take out the rubbish' },
+    { emoji: '🛋️', text: 'tidy the sofa' },
+    { emoji: '👟', text: 'put the shoes away' },
+    { emoji: '🧤', text: 'rubber gloves' },
+    { emoji: '🧴', text: 'cleaning spray' },
+    { emoji: '🚰', text: 'tap' },
+    { emoji: '👩', text: 'help Mom' },
+  ],
+  sentences: [
+    {
+      before: 'I help Mom', after: '.',
+      options: [{ emoji: '🧹', text: 'sweep the floor' }, { emoji: '🪣', text: 'mop the floor' }, { emoji: '🧽', text: 'wipe the table' }, { emoji: '🪟', text: 'clean the windows' }, { emoji: '🗑️', text: 'take out the rubbish' }],
+    },
+    {
+      before: 'Mom is', after: '.',
+      options: [{ emoji: '🪣', text: 'mopping the floor' }, { emoji: '🪟', text: 'cleaning the windows' }, { emoji: '🧽', text: 'wiping the table' }, { emoji: '🍳', text: 'cooking lunch' }],
+    },
+    {
+      before: 'My little sister', after: '.',
+      options: [{ emoji: '🛋️', text: 'puts the cushions on the sofa' }, { emoji: '👟', text: 'puts the shoes away' }, { emoji: '🧸', text: 'picks up her toys' }],
+    },
+    {
+      before: 'I clean with', after: '.',
+      options: [{ emoji: '🧹', text: 'a broom' }, { emoji: '🪣', text: 'a mop and a bucket' }, { emoji: '🧽', text: 'a sponge' }, { emoji: '🪶', text: 'a duster' }],
+    },
+    {
+      before: 'We clean the house', after: '.',
+      options: [{ emoji: '📅', text: 'on Saturday' }, { emoji: '🌞', text: 'every Sunday' }, { emoji: '🧧', text: 'before Tet' }],
+    },
+    {
+      before: "Let's", after: '!',
+      options: [{ emoji: '🪶', text: 'dust the shelves' }, { emoji: '🛋️', text: 'tidy the sofa' }, { emoji: '🗑️', text: 'take out the rubbish' }],
+    },
+  ],
+  questions: [
+    { ask: 'How do you help your mom at home?', answer: 'I help my mom …' },
+    { ask: 'What is Mom doing?', answer: 'She is …ing …' },
+    { ask: 'Who cleans the house with you?', answer: 'My … and I clean the house.' },
+    { ask: 'When do you clean the house?', answer: 'We clean the house on …' },
+    { ask: 'What do you use to mop the floor?', answer: 'I use a mop and a bucket.' },
+    { ask: 'Do you like helping Mom?', answer: 'Yes, I do. I like …ing.' },
+  ],
+  orders: [
+    {
+      title: 'Mopping the floor',
+      steps: [
+        { emoji: '🪑', text: 'Put the small chairs on the table' },
+        { emoji: '🧹', text: 'Sweep the floor' },
+        { emoji: '🗑️', text: 'Sweep the dust into the dustpan and put it in the bin' },
+        { emoji: '🚰', text: 'Then fill the bucket with water' },
+        { emoji: '🧴', text: 'Add a little floor cleaner' },
+        { emoji: '🪣', text: 'Put the mop in the soapy water' },
+        { emoji: '✊', text: 'Squeeze the water out of the mop' },
+        { emoji: '🚪', text: 'Mop the floor from the corner to the door' },
+        { emoji: '⏳', text: 'Wait for the floor to dry' },
+        { emoji: '🪑', text: 'Put the chairs back' },
+      ],
+    },
+    {
+      title: 'Cleaning the table after dinner',
+      steps: [
+        { emoji: '🍚', text: 'Finish dinner with my family' },
+        { emoji: '🥣', text: 'Take the bowls and chopsticks to the kitchen' },
+        { emoji: '✋', text: 'Brush the bits of food into my hand' },
+        { emoji: '🗑️', text: 'Put the bits of food in the bin' },
+        { emoji: '🚰', text: 'Then wet the cloth and squeeze it' },
+        { emoji: '🧽', text: 'Wipe the table with the wet cloth' },
+        { emoji: '🙌', text: 'Wash the cloth and my hands' },
+        { emoji: '🗣️', text: 'Tell Mom "The table is clean!"' },
+      ],
+    },
+  ],
+  myTurn: [
+    'On ___, my family cleans the house.',
+    'Mom is ___.',
+    'First, I help Mom ___.',
+    'Then, my little sister ___.',
+    'After that, I ___.',
+    'Finally, our house is clean and Mom says "Thank you!"',
+  ],
+  tips: {
+    look: 'Cuối tuần dọn nhà, giao cho bé một việc nhỏ và cho bé nói tên việc đó bằng tiếng Anh trước khi làm.',
+    sentence: 'Với "Mom" và "my little sister" động từ thêm "s": "My little sister puts…", "She picks…". Bé hay quên chữ "s" này.',
+    ask: 'Vừa dọn vừa hỏi "What is Mom doing?" để bé tả mẹ bằng "She is …ing".',
+    play: 'Hỏi bé vì sao phải quét trước rồi mới lau: để bé tự giải thích, nói được tiếng Việt cũng tốt.',
+    myTurn: 'Dịp dọn nhà đón Tết là chủ đề rất hợp: "We clean the house before Tet."',
+  },
+};

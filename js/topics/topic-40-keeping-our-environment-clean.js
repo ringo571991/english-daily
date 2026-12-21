@@ -1,0 +1,101 @@
+// Topic 40 · Keeping Our Environment Clean (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 40,
+  title: 'Keeping Our Environment Clean',
+  icon: '♻️',
+  sticker: '🌍',
+  words: [
+    { emoji: '🗑️', text: 'rubbish bin' },
+    { emoji: '🚯', text: 'litter' },
+    { emoji: '♻️', text: 'recycle' },
+    { emoji: '🧴', text: 'plastic bottles' },
+    { emoji: '🥫', text: 'cans' },
+    { emoji: '📰', text: 'old newspapers' },
+    { emoji: '🛍️', text: 'plastic bags' },
+    { emoji: '👜', text: 'cloth bag' },
+    { emoji: '🚰', text: 'turn off the tap' },
+    { emoji: '💡', text: 'turn off the lights' },
+    { emoji: '🌳', text: 'plant a tree' },
+    { emoji: '🚲', text: 'ride a bike' },
+    { emoji: '🧤', text: 'pick up litter' },
+    { emoji: '🐢', text: 'sea turtle' },
+  ],
+  sentences: [
+    {
+      before: 'Please put', after: 'in the bin.',
+      options: [{ emoji: '🍌', text: 'the banana skin' }, { emoji: '🧃', text: 'the juice box' }, { emoji: '🍬', text: 'the sweet wrapper' }, { emoji: '🥤', text: 'the paper cup' }],
+    },
+    {
+      before: 'We can recycle', after: '.',
+      options: [{ emoji: '🧴', text: 'plastic bottles' }, { emoji: '🥫', text: 'cans' }, { emoji: '📰', text: 'old newspapers' }, { emoji: '📦', text: 'boxes' }],
+    },
+    {
+      before: 'To save water, I', after: '.',
+      options: [{ emoji: '🚰', text: 'turn off the tap' }, { emoji: '🚿', text: 'take a short shower' }, { emoji: '🪥', text: 'use a cup when I brush my teeth' }],
+    },
+    {
+      before: 'We pick up litter', after: '.',
+      options: [{ emoji: '🏖️', text: 'on the beach' }, { emoji: '🏞️', text: 'in the park' }, { emoji: '🏫', text: 'in the schoolyard' }],
+    },
+    {
+      before: "Let's", after: '!',
+      options: [{ emoji: '🌳', text: 'plant a tree' }, { emoji: '🚲', text: 'ride a bike' }, { emoji: '💡', text: 'turn off the lights' }, { emoji: '👜', text: 'use a cloth bag' }],
+    },
+    {
+      before: "Don't", after: '.',
+      options: [{ emoji: '🚯', text: 'drop litter' }, { emoji: '🛍️', text: 'use lots of plastic bags' }, { emoji: '💧', text: 'waste water' }, { emoji: '🌸', text: 'pick the flowers in the park' }],
+    },
+  ],
+  questions: [
+    { ask: 'Where do you put rubbish?', answer: 'I put it in the …' },
+    { ask: 'What can we recycle?', answer: 'We can recycle … and …' },
+    { ask: 'How do you save water?', answer: 'I … ' },
+    { ask: 'When do you turn off the lights?', answer: 'I turn off the lights when I …' },
+    { ask: 'What can you do in the park?', answer: 'I can pick up … and put it in the bin.' },
+    { ask: 'Why are plastic bags bad for sea turtles?', answer: 'Sea turtles eat plastic bags. They think they are …' },
+  ],
+  orders: [
+    {
+      title: 'Recycling a plastic bottle',
+      steps: [
+        { emoji: '🧴', text: 'Finish the water in my bottle' },
+        { emoji: '🔄', text: 'Take off the lid' },
+        { emoji: '🚰', text: 'Then rinse the bottle with water' },
+        { emoji: '👟', text: 'Squash the bottle flat with my foot' },
+        { emoji: '♻️', text: 'Put it in the recycling box' },
+        { emoji: '📦', text: 'Carry the full box outside' },
+        { emoji: '🚛', text: 'The recycling truck takes it away' },
+        { emoji: '🏭', text: 'The factory makes it into something new' },
+      ],
+    },
+    {
+      title: 'Cleaning up the park',
+      steps: [
+        { emoji: '🧤', text: 'Take gloves and a big rubbish bag' },
+        { emoji: '🏞️', text: 'Go to the park with my family and put on my gloves' },
+        { emoji: '👀', text: 'Walk around and look for litter' },
+        { emoji: '🍬', text: 'Pick up the wrappers and cans' },
+        { emoji: '🛍️', text: 'Put the litter in the bag' },
+        { emoji: '🪢', text: 'Tie the bag when it is full' },
+        { emoji: '🗑️', text: 'Put the bag in the big bin' },
+        { emoji: '🙌', text: 'Take off the gloves and wash my hands' },
+        { emoji: '😊', text: 'Look at the clean park' },
+      ],
+    },
+  ],
+  myTurn: [
+    'I put my rubbish in the ___.',
+    'At home, we recycle ___ and ___.',
+    'To save water, I ___.',
+    'When I leave my room, I ___.',
+    'At the weekend, my family and I ___.',
+    "Let's keep our ___ clean!",
+  ],
+  tips: {
+    look: '"rubbish" là rác (Anh), người Mỹ hay nói "trash". "litter" là rác vứt bừa bãi ngoài đường.',
+    sentence: '"Don\'t…" là câu cấm, "Let\'s…" là rủ cùng làm. Cho bé làm "cảnh sát môi trường" nhắc cả nhà bằng hai câu này.',
+    ask: 'Hỏi bé ở trường có thùng rác phân loại không, ở nhà mình bỏ chai nhựa vào đâu.',
+    play: 'Ở nhà để riêng một hộp đựng chai nhựa, vỏ lon, giấy cũ. Mỗi lần bé bỏ vào, bé nói "I recycle a can."',
+    myTurn: 'Đi dạo công viên hoặc ra biển, mang theo túi nhặt rác. Về nhà bé kể lại theo quy trình "Cleaning up the park".',
+  },
+};

@@ -1,0 +1,103 @@
+// Topic 11 · Cooking with My Mom (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 11,
+  title: 'Cooking with My Mom',
+  icon: '🍳',
+  sticker: '👩‍🍳',
+  words: [
+    { emoji: '🍚', text: 'rice' },
+    { emoji: '💧', text: 'water' },
+    { emoji: '🍅', text: 'tomato' },
+    { emoji: '🥚', text: 'egg' },
+    { emoji: '🧅', text: 'onion' },
+    { emoji: '🧂', text: 'salt' },
+    { emoji: '🍶', text: 'fish sauce' },
+    { emoji: '🍲', text: 'soup' },
+    { emoji: '🥘', text: 'pot' },
+    { emoji: '🔥', text: 'stove' },
+    { emoji: '🥄', text: 'spoon' },
+    { emoji: '🥣', text: 'bowl' },
+    { emoji: '🔪', text: 'knife' },
+  ],
+  sentences: [
+    {
+      before: "I'm cooking with", after: '.',
+      options: [{ emoji: '👩', text: 'my mom' }, { emoji: '👨', text: 'my dad' }, { emoji: '👵', text: 'my grandma' }, { emoji: '👧', text: 'my little sister' }],
+    },
+    {
+      before: 'Mom and I are making', after: '.',
+      options: [{ emoji: '🍚', text: 'rice' }, { emoji: '🍲', text: 'tomato and egg soup' }, { emoji: '🍳', text: 'fried eggs' }, { emoji: '🌯', text: 'spring rolls' }],
+    },
+    {
+      before: 'I can', after: '.',
+      options: [{ emoji: '🍚', text: 'wash the rice' }, { emoji: '🍅', text: 'wash the tomatoes' }, { emoji: '🧂', text: 'add some salt' }, { emoji: '🥣', text: 'put the soup in bowls' }],
+    },
+    {
+      before: "I can't", after: 'by myself.',
+      options: [{ emoji: '🔪', text: 'use a knife' }, { emoji: '🔥', text: 'turn on the stove' }, { emoji: '🥘', text: 'carry the hot pot' }],
+    },
+    {
+      before: 'Please pass me the', after: '.',
+      options: [{ emoji: '🧂', text: 'salt' }, { emoji: '🥄', text: 'spoon' }, { emoji: '🥣', text: 'bowl' }, { emoji: '🍶', text: 'fish sauce' }],
+    },
+    {
+      before: 'The soup is', after: '.',
+      options: [{ emoji: '😋', text: 'yummy' }, { emoji: '🥵', text: 'very hot' }, { emoji: '🧂', text: 'a bit salty' }, { emoji: '✅', text: 'ready' }],
+    },
+  ],
+  questions: [
+    { ask: 'Who do you cook with?', answer: 'I cook with my …' },
+    { ask: 'What are you making today?', answer: "We're making …" },
+    { ask: 'What can you do in the kitchen?', answer: 'I can … and …' },
+    { ask: 'Can you use a knife?', answer: "No, I can't. Mom uses the knife." },
+    { ask: 'What do you put in the soup?', answer: 'I put … and … in the soup.' },
+    { ask: 'Do you like cooking?', answer: 'Yes, I do. I like making …' },
+  ],
+  orders: [
+    {
+      title: 'Cooking rice in the rice cooker',
+      steps: [
+        { emoji: '🍚', text: 'Put two cups of rice in the pot' },
+        { emoji: '🚰', text: 'Wash the rice with water' },
+        { emoji: '💧', text: 'Pour out the dirty water' },
+        { emoji: '🔁', text: 'Wash the rice again' },
+        { emoji: '📏', text: 'Add clean water up to the line' },
+        { emoji: '🧻', text: 'Then dry the outside of the pot with a towel' },
+        { emoji: '⬇️', text: 'Put the pot into the rice cooker' },
+        { emoji: '🔌', text: 'Close the lid and plug in the rice cooker' },
+        { emoji: '👆', text: 'Press the Cook button' },
+        { emoji: '⏳', text: 'Wait for the rice to cook' },
+      ],
+    },
+    {
+      title: 'Making tomato and egg soup',
+      steps: [
+        { emoji: '🍅', text: 'Wash the tomatoes' },
+        { emoji: '🔪', text: 'Ask Mom to cut the tomatoes' },
+        { emoji: '🥘', text: 'Put the tomatoes and some water in the pot' },
+        { emoji: '🔥', text: 'Ask Mom to turn on the stove' },
+        { emoji: '🥚', text: 'While the water heats up, crack two eggs into a bowl' },
+        { emoji: '🥢', text: 'Beat the eggs with chopsticks' },
+        { emoji: '🍲', text: 'When the soup boils, pour in the eggs' },
+        { emoji: '🧂', text: 'Then add some salt and fish sauce' },
+        { emoji: '👩', text: 'Ask Mom to turn off the stove' },
+        { emoji: '🥣', text: 'Put the soup in bowls' },
+      ],
+    },
+  ],
+  myTurn: [
+    "Today I'm cooking with ___.",
+    "We're making ___.",
+    'First, I ___.',
+    'Then, Mom ___.',
+    'Next, I ___.',
+    'Finally, we eat ___ together.',
+  ],
+  tips: {
+    look: 'Cho bé cầm từng thứ thật trong bếp (muối, thìa, bát, nồi) rồi nói tên tiếng Anh. "fish sauce" là nước mắm, "stove" là bếp.',
+    sentence: '"I\'m cooking…" là hiện tại tiếp diễn: đang làm gì thì nói I\'m + -ing. Nhắc bé không bỏ "am": "I cooking" là sai.',
+    ask: 'Hỏi ngay lúc đang nấu: "What are you doing?" để bé trả lời "I\'m washing the rice."',
+    play: 'Lần tới nấu cơm, cho bé tự làm theo các bước trong trò và nói to từng bước. Nhắc bé lau khô tay trước khi cắm điện.',
+    myTurn: 'Bé kể lại bằng First → Then → Next → Finally. Việc dùng dao và bật bếp luôn là "Mom".',
+  },
+};

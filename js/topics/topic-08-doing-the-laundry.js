@@ -1,0 +1,100 @@
+// Topic 8 · Doing the Laundry (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 8,
+  title: 'Doing the Laundry',
+  icon: '🧺',
+  sticker: '👚',
+  words: [
+    { emoji: '🧺', text: 'laundry basket' },
+    { emoji: '👕', text: 'dirty clothes' },
+    { emoji: '🌀', text: 'washing machine' },
+    { emoji: '🧴', text: 'washing liquid' },
+    { emoji: '🔘', text: 'press the button' },
+    { emoji: '💦', text: 'wet clothes' },
+    { emoji: '🪝', text: 'clothes hanger' },
+    { emoji: '📎', text: 'clothes pegs' },
+    { emoji: '☀️', text: 'dry in the sun' },
+    { emoji: '👚', text: 'fold the clothes' },
+    { emoji: '🧦', text: 'a pair of socks' },
+    { emoji: '👖', text: 'trousers' },
+    { emoji: '🚪', text: 'wardrobe' },
+  ],
+  sentences: [
+    {
+      before: 'I put', after: 'in the laundry basket.',
+      options: [{ emoji: '👕', text: 'my dirty T-shirt' }, { emoji: '🧦', text: 'my socks' }, { emoji: '👖', text: 'my trousers' }, { emoji: '👗', text: 'my dress' }],
+    },
+    {
+      before: 'The washing machine is', after: '.',
+      options: [{ emoji: '🌀', text: 'washing the clothes' }, { emoji: '💫', text: 'spinning' }, { emoji: '🔔', text: 'beeping' }],
+    },
+    {
+      before: 'I hang', after: 'on the clothes line.',
+      options: [{ emoji: '👕', text: 'the T-shirts' }, { emoji: '🧦', text: 'the socks' }, { emoji: '👗', text: 'my dress' }, { emoji: '🩳', text: 'the shorts' }],
+    },
+    {
+      before: 'The clothes are drying', after: '.',
+      options: [{ emoji: '☀️', text: 'in the sun' }, { emoji: '🌬️', text: 'in the wind' }, { emoji: '🪟', text: 'by the window' }],
+    },
+    {
+      before: 'I fold', after: '.',
+      options: [{ emoji: '👕', text: 'my T-shirts' }, { emoji: '👖', text: 'my trousers' }, { emoji: '👗', text: "my little sister's dress" }, { emoji: '🩳', text: 'my shorts' }],
+    },
+    {
+      before: 'I put my clean clothes', after: '.',
+      options: [{ emoji: '🚪', text: 'in the wardrobe' }, { emoji: '🗄️', text: 'in the drawer' }, { emoji: '🛏️', text: 'on my bed' }],
+    },
+  ],
+  questions: [
+    { ask: 'Who does the laundry in your house?', answer: 'My … does the laundry.' },
+    { ask: 'Where is the washing machine?', answer: 'It is in the …' },
+    { ask: 'What do you put in the laundry basket?', answer: 'I put my dirty … in the laundry basket.' },
+    { ask: 'Where do you hang the clothes?', answer: 'We hang the clothes on the …' },
+    { ask: 'Can you fold your clothes?', answer: "Yes, I can. / No, I can't." },
+    { ask: 'Where do you put your clean clothes?', answer: 'I put them in my …' },
+  ],
+  orders: [
+    {
+      title: 'Washing the clothes',
+      steps: [
+        { emoji: '🧺', text: 'Take the laundry basket to the washing machine' },
+        { emoji: '👖', text: 'Then check the pockets for tissues and coins' },
+        { emoji: '👕', text: 'Put the dirty clothes in the washing machine' },
+        { emoji: '🧴', text: 'Close the door, then pour in the washing liquid' },
+        { emoji: '🔘', text: 'Press the start button with Mom' },
+        { emoji: '⏳', text: 'Wait for the washing machine to finish' },
+        { emoji: '🔔', text: 'Hear the beep and open the door' },
+        { emoji: '💦', text: 'Take out the wet clothes' },
+        { emoji: '🧺', text: 'Put the wet clothes in the basket' },
+      ],
+    },
+    {
+      title: 'Drying and folding',
+      steps: [
+        { emoji: '🧺', text: 'Carry the wet clothes to the balcony' },
+        { emoji: '👐', text: 'Shake each wet piece of clothing on the balcony' },
+        { emoji: '🪝', text: 'Hang the clothes on the clothes line' },
+        { emoji: '📎', text: 'Put pegs on them so they don\'t blow away' },
+        { emoji: '☀️', text: 'Let the clothes dry in the sun' },
+        { emoji: '✋', text: 'Touch the clothes to check they are dry' },
+        { emoji: '🧺', text: 'Take the dry clothes off the line' },
+        { emoji: '👚', text: 'Fold the clothes and match the socks' },
+        { emoji: '🚪', text: 'Put the clothes away in the wardrobe' },
+      ],
+    },
+  ],
+  myTurn: [
+    'First, I put my dirty clothes in the ___.',
+    'Then, Mom puts the clothes in the ___.',
+    'Next, we hang the clothes ___.',
+    'After that, I fold my ___.',
+    'Finally, I put my clothes in the ___.',
+  ],
+  tips: {
+    look: '"pegs" là kẹp phơi, "hanger" là móc áo. Lúc phơi đồ thật, đưa bé cầm từng thứ và nói tên.',
+    sentence: '"clothes" không thêm "s" nữa (không nói "clotheses"). "a pair of socks" là một đôi tất.',
+    ask: 'Hỏi bé máy giặt nhà mình để ở đâu, phơi đồ ở ban công hay sân thượng.',
+    play: 'Quy trình phơi và gấp đồ bé làm được thật. Cho bé phụ gấp tất và áo phông, vừa gấp vừa nói.',
+    myTurn: 'Bé chỉ bấm nút máy giặt khi có người lớn bên cạnh. Có thể nói thêm: "I press the button with Mom."',
+  },
+};

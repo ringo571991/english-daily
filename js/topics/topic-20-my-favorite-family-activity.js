@@ -1,0 +1,101 @@
+// Topic 20 · My Favorite Family Activity (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 20,
+  title: 'My Favorite Family Activity',
+  icon: '👨‍👩‍👧',
+  sticker: '🏡',
+  words: [
+    { emoji: '🍳', text: 'cook together' },
+    { emoji: '🌯', text: 'make spring rolls' },
+    { emoji: '👵', text: 'visit Grandma and Grandpa' },
+    { emoji: '🌳', text: 'go to the park' },
+    { emoji: '🧺', text: 'have a picnic' },
+    { emoji: '🏊', text: 'go swimming' },
+    { emoji: '🚲', text: 'ride bikes' },
+    { emoji: '🦒', text: 'go to the zoo' },
+    { emoji: '🏖️', text: 'go to the beach' },
+    { emoji: '🎲', text: 'play board games' },
+    { emoji: '🛒', text: 'go to the market' },
+    { emoji: '🐔', text: 'feed the chickens' },
+    { emoji: '⛑️', text: 'helmet' },
+  ],
+  sentences: [
+    {
+      before: 'My favorite family activity is', after: '.',
+      options: [{ emoji: '🍳', text: 'cooking together' }, { emoji: '🧺', text: 'having a picnic' }, { emoji: '🌳', text: 'going to the park' }, { emoji: '👵', text: 'visiting my grandparents' }, { emoji: '🎲', text: 'playing board games' }],
+    },
+    {
+      before: 'At the weekend, we', after: '.',
+      options: [{ emoji: '🌳', text: 'go to the park' }, { emoji: '🏊', text: 'go swimming' }, { emoji: '🚲', text: 'ride our bikes' }, { emoji: '🦒', text: 'go to the zoo' }, { emoji: '🏖️', text: 'go to the beach' }],
+    },
+    {
+      before: 'We go there by', after: '.',
+      options: [{ emoji: '🛵', text: 'motorbike' }, { emoji: '🚗', text: 'car' }, { emoji: '🚌', text: 'bus' }, { emoji: '🚲', text: 'bike' }],
+    },
+    {
+      before: 'When we cook together, I', after: '.',
+      options: [{ emoji: '🥬', text: 'wash the vegetables' }, { emoji: '🥚', text: 'beat the eggs' }, { emoji: '🌯', text: 'roll the spring rolls' }, { emoji: '🍽️', text: 'set the table' }],
+    },
+    {
+      before: "At Grandma's house, I like", after: '.',
+      options: [{ emoji: '🐔', text: 'feeding the chickens' }, { emoji: '🥭', text: 'picking mangoes' }, { emoji: '🌻', text: 'playing in the garden' }, { emoji: '🍲', text: "eating Grandma's food" }],
+    },
+    {
+      before: 'I like it because', after: '.',
+      options: [{ emoji: '😄', text: "it's fun" }, { emoji: '😂', text: 'we laugh a lot' }, { emoji: '😋', text: 'the food is yummy' }, { emoji: '👧', text: 'I can play with my little sister' }],
+    },
+  ],
+  questions: [
+    { ask: 'What is your favorite family activity?', answer: 'My favorite family activity is …' },
+    { ask: 'What do you do at the weekend?', answer: 'At the weekend, we …' },
+    { ask: 'How do you go there?', answer: 'We go there by …' },
+    { ask: 'What do you do when you cook with Mom?', answer: 'I … and Mom …' },
+    { ask: "What do you like doing at Grandma's house?", answer: 'I like …ing.' },
+    { ask: 'Why do you like it?', answer: 'Because …' },
+  ],
+  orders: [
+    {
+      title: 'Making spring rolls together',
+      steps: [
+        { emoji: '🛒', text: 'Buy meat, vegetables and rice paper at the market' },
+        { emoji: '🥕', text: 'Wash the carrots and mushrooms' },
+        { emoji: '🔪', text: 'Watch Mom chop them into small pieces' },
+        { emoji: '🥣', text: 'Mix them with the meat in a bowl' },
+        { emoji: '🥄', text: 'Put a spoonful of the mix on a piece of rice paper' },
+        { emoji: '🌯', text: 'Roll up the rice paper' },
+        { emoji: '🍳', text: 'Watch Dad fry the spring rolls in hot oil' },
+        { emoji: '⏳', text: 'Wait for them to cool down' },
+        { emoji: '😋', text: 'Eat them with the whole family' },
+      ],
+    },
+    {
+      title: "A Sunday at Grandma's house",
+      steps: [
+        { emoji: '⛑️', text: 'Put on my helmet' },
+        { emoji: '🛵', text: "Ride to Grandma's house on Dad's motorbike" },
+        { emoji: '🤗', text: 'Hug Grandma and Grandpa' },
+        { emoji: '🐔', text: 'Feed the chickens before lunch' },
+        { emoji: '🍲', text: 'Have lunch with the whole family' },
+        { emoji: '😴', text: 'Have a nap after lunch' },
+        { emoji: '🥭', text: 'Pick mangoes with Grandpa in the afternoon' },
+        { emoji: '👋', text: 'Say goodbye to Grandma and Grandpa' },
+        { emoji: '🏠', text: 'Ride back home' },
+      ],
+    },
+  ],
+  myTurn: [
+    'My favorite family activity is ___.',
+    'We do it on ___.',
+    'First, we ___.',
+    'Then, I ___ and my little sister ___.',
+    'After that, we ___.',
+    'I like it because ___.',
+  ],
+  tips: {
+    look: 'Chọn hoạt động nhà mình hay làm nhất (về quê, đi công viên, nấu ăn) và luyện kỹ cụm đó trước.',
+    sentence: 'Sau "My favorite … is" và "I like" thì động từ thêm -ing: "cooking", "feeding". Còn sau "At the weekend, we" thì giữ nguyên: "we go".',
+    ask: 'Hỏi "Why?" để bé tập trả lời "Because…". Bé chỉ cần một lý do ngắn là đủ.',
+    play: 'Lần tới cuốn nem ở nhà, cho bé vừa làm vừa nói từng bước. Việc dao và chảo dầu nóng là của người lớn, bé chỉ đứng xem.',
+    myTurn: 'Bé kể nối các bước bằng First → Then → After that. Gợi ý bé nói thêm việc của em gái để câu dài hơn.',
+  },
+};

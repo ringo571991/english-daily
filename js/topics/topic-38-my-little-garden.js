@@ -1,0 +1,102 @@
+// Topic 38 · My Little Garden (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 38,
+  title: 'My Little Garden',
+  icon: '🌻',
+  sticker: '🥕',
+  words: [
+    { emoji: '🌰', text: 'seeds' },
+    { emoji: '🕳️', text: 'dig a hole' },
+    { emoji: '🌱', text: 'young plant' },
+    { emoji: '🪱', text: 'worm' },
+    { emoji: '🥕', text: 'carrots' },
+    { emoji: '🍅', text: 'tomatoes' },
+    { emoji: '🥬', text: 'cabbages' },
+    { emoji: '🌶️', text: 'chillies' },
+    { emoji: '🌻', text: 'sunflowers' },
+    { emoji: '🌹', text: 'roses' },
+    { emoji: '🐝', text: 'bee' },
+    { emoji: '🦋', text: 'butterfly' },
+    { emoji: '🐌', text: 'snail' },
+    { emoji: '🧤', text: 'gardening gloves' },
+  ],
+  sentences: [
+    {
+      before: 'In my garden, I grow', after: '.',
+      options: [{ emoji: '🥕', text: 'carrots' }, { emoji: '🍅', text: 'tomatoes' }, { emoji: '🥬', text: 'cabbages' }, { emoji: '🌶️', text: 'chillies' }, { emoji: '🌻', text: 'sunflowers' }],
+    },
+    {
+      before: 'There are', after: 'in my garden.',
+      options: [{ emoji: '🐝', text: 'some bees' }, { emoji: '🦋', text: 'two butterflies' }, { emoji: '🪱', text: 'lots of worms' }, { emoji: '🐌', text: 'a few snails' }],
+    },
+    {
+      before: "I'm", after: '.',
+      options: [{ emoji: '🕳️', text: 'digging a hole' }, { emoji: '🌰', text: 'planting seeds' }, { emoji: '💧', text: 'watering the seeds' }, { emoji: '🥕', text: 'pulling up carrots' }],
+    },
+    {
+      before: 'I plant seeds with', after: '.',
+      options: [{ emoji: '👴', text: 'my grandpa' }, { emoji: '👵', text: 'my grandma' }, { emoji: '👧', text: 'my little sister' }, { emoji: '👩', text: 'my mom' }],
+    },
+    {
+      before: 'The', after: 'are growing.',
+      options: [{ emoji: '🍅', text: 'tomatoes' }, { emoji: '🌻', text: 'sunflowers' }, { emoji: '🥬', text: 'cabbages' }, { emoji: '🌱', text: 'young plants' }],
+    },
+    {
+      before: 'I like', after: '.',
+      options: [{ emoji: '🌰', text: 'planting seeds' }, { emoji: '💧', text: 'watering the garden' }, { emoji: '🍅', text: 'picking tomatoes' }, { emoji: '🦋', text: 'watching the butterflies' }],
+    },
+  ],
+  questions: [
+    { ask: 'What do you grow in your garden?', answer: 'I grow … and …' },
+    { ask: 'Who helps you in the garden?', answer: 'My … helps me.' },
+    { ask: 'What animals are in the garden?', answer: 'There are … in the garden.' },
+    { ask: 'What do seeds need to grow?', answer: 'Seeds need …, … and …' },
+    { ask: 'What color are the tomatoes?', answer: 'They are … ' },
+    { ask: 'What do you like doing in the garden?', answer: 'I like …ing.' },
+  ],
+  orders: [
+    {
+      title: 'Planting seeds',
+      steps: [
+        { emoji: '🌰', text: 'Take my seeds to the garden' },
+        { emoji: '☀️', text: 'Then choose a sunny place' },
+        { emoji: '🧤', text: 'Put on my gloves and dig a small hole' },
+        { emoji: '🕳️', text: 'Put two seeds in the hole' },
+        { emoji: '🟫', text: 'Cover the seeds with soil' },
+        { emoji: '👇', text: 'Press the soil down gently' },
+        { emoji: '💧', text: 'Water the soil' },
+        { emoji: '🙌', text: 'Take off my gloves and wash my hands' },
+      ],
+    },
+    {
+      title: 'How a sunflower grows',
+      steps: [
+        { emoji: '🌰', text: 'A little seed sleeps in the soil' },
+        { emoji: '🌧️', text: 'The rain and the sun wake it up' },
+        { emoji: '⬇️', text: 'A tiny root grows down' },
+        { emoji: '🌱', text: 'A green shoot comes up' },
+        { emoji: '🍃', text: 'Two small leaves open' },
+        { emoji: '📏', text: 'The stem grows tall' },
+        { emoji: '🟢', text: 'A big bud appears at the top' },
+        { emoji: '🌻', text: 'The bud opens into a yellow flower' },
+        { emoji: '🐝', text: 'Bees visit the flower' },
+        { emoji: '🌰', text: 'The flower makes lots of new seeds' },
+      ],
+    },
+  ],
+  myTurn: [
+    'In my garden, there are ___ and ___.',
+    'First, I dig a ___.',
+    'Then, I put ___ in the hole.',
+    'Next, I cover the seeds with ___ and water them.',
+    'After that, a little ___ comes up.',
+    'Finally, I can pick ___!',
+  ],
+  tips: {
+    look: '"seeds" là hạt, "young plant" là cây non. Nếu có vườn ở quê ông bà, chụp ảnh từng cây để ôn từ.',
+    sentence: '"I grow carrots" là con trồng cà rốt, còn "The carrots are growing" là cà rốt đang lớn.',
+    ask: 'Hỏi về vườn ông bà ở quê: "What does Grandpa grow?" để bé trả lời "He grows…".',
+    play: 'Thử gieo hạt đậu xanh vào cốc bông ẩm. Mỗi ngày bé xem và kể theo quy trình "How a sunflower grows".',
+    myTurn: 'Khuyến khích bé tả màu và số lượng: "three red tomatoes", "a big yellow sunflower".',
+  },
+};

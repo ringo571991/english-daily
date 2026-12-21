@@ -1,0 +1,101 @@
+// Topic 12 · Washing and Preparing Vegetables (Stage 2). See topic-01-my-morning-routine.js for the field guide.
+export default {
+  number: 12,
+  title: 'Washing and Preparing Vegetables',
+  icon: '🥕',
+  sticker: '🥗',
+  words: [
+    { emoji: '🥕', text: 'carrot' },
+    { emoji: '🥒', text: 'cucumber' },
+    { emoji: '🍅', text: 'tomato' },
+    { emoji: '🥬', text: 'cabbage' },
+    { emoji: '🥦', text: 'broccoli' },
+    { emoji: '🌽', text: 'corn' },
+    { emoji: '🥔', text: 'potato' },
+    { emoji: '🧅', text: 'onion' },
+    { emoji: '🚰', text: 'tap' },
+    { emoji: '🥣', text: 'bowl' },
+    { emoji: '🧺', text: 'basket' },
+    { emoji: '🔪', text: 'knife' },
+    { emoji: '🗑️', text: 'bin' },
+  ],
+  sentences: [
+    {
+      before: "I'm washing the", after: '.',
+      options: [{ emoji: '🥕', text: 'carrots' }, { emoji: '🍅', text: 'tomatoes' }, { emoji: '🥬', text: 'cabbage' }, { emoji: '🥒', text: 'cucumbers' }],
+    },
+    {
+      before: 'There are some', after: 'in the basket.',
+      options: [{ emoji: '🥕', text: 'carrots' }, { emoji: '🍅', text: 'tomatoes' }, { emoji: '🥔', text: 'potatoes' }, { emoji: '🧅', text: 'onions' }],
+    },
+    {
+      before: 'I can', after: '.',
+      options: [{ emoji: '🥬', text: 'pick off the old leaves' }, { emoji: '🚰', text: 'wash the vegetables' }, { emoji: '🥔', text: 'peel the potatoes' }, { emoji: '🧺', text: 'put the vegetables in the basket' }],
+    },
+    {
+      before: 'My favorite vegetable is', after: '.',
+      options: [{ emoji: '🌽', text: 'corn' }, { emoji: '🥦', text: 'broccoli' }, { emoji: '🥬', text: 'cabbage' }, { emoji: '🥒', text: 'cucumber' }],
+    },
+    {
+      before: 'Mom is', after: '.',
+      options: [{ emoji: '🔪', text: 'cutting the carrots' }, { emoji: '🥗', text: 'making a salad' }, { emoji: '🍲', text: 'making soup' }, { emoji: '🍳', text: 'cooking the vegetables' }],
+    },
+    {
+      before: "Let's", after: '.',
+      options: [{ emoji: '🙌', text: 'wash our hands' }, { emoji: '🥕', text: 'count the carrots' }, { emoji: '🥗', text: 'make a salad' }, { emoji: '🍲', text: 'cook some soup' }],
+    },
+  ],
+  questions: [
+    { ask: 'What vegetables can you see?', answer: 'I can see … and …' },
+    { ask: 'What are you doing?', answer: "I'm washing the …" },
+    { ask: 'How many carrots are there?', answer: 'There are … carrots.' },
+    { ask: 'What color is the cucumber?', answer: "It's …" },
+    { ask: 'Can you cut the vegetables?', answer: "No, I can't. Mom cuts them with a knife." },
+    { ask: "What's your favorite vegetable?", answer: 'My favorite vegetable is …' },
+  ],
+  orders: [
+    {
+      title: 'Washing the vegetables',
+      steps: [
+        { emoji: '🛍️', text: 'Take the vegetables out of the shopping bag' },
+        { emoji: '🥬', text: 'Pick off the old yellow leaves' },
+        { emoji: '🗑️', text: 'Throw the old leaves in the bin' },
+        { emoji: '🥣', text: 'Put the vegetables in a big bowl of water' },
+        { emoji: '✋', text: 'Wash the leaves gently with my hands' },
+        { emoji: '💧', text: 'Pour out the dirty water' },
+        { emoji: '🚰', text: 'Wash the vegetables again under the tap' },
+        { emoji: '🧺', text: 'Put the vegetables in the basket' },
+        { emoji: '⏳', text: 'Let the water drip off' },
+        { emoji: '👩', text: 'Give the clean vegetables to Mom' },
+      ],
+    },
+    {
+      title: 'Making a cucumber and tomato salad',
+      steps: [
+        { emoji: '🙌', text: 'Wash my hands first' },
+        { emoji: '🥒', text: 'Take a cucumber and two tomatoes out of the fridge' },
+        { emoji: '🚰', text: 'Wash the cucumber and tomatoes' },
+        { emoji: '🔪', text: 'Ask Mom to cut them into slices' },
+        { emoji: '🥣', text: 'Put the slices in a big bowl' },
+        { emoji: '🧂', text: 'Add a little salt and lemon juice' },
+        { emoji: '🥄', text: 'Mix everything with a big spoon' },
+        { emoji: '🍽️', text: 'Put the salad on a plate' },
+        { emoji: '😋', text: 'Eat the salad with my family' },
+      ],
+    },
+  ],
+  myTurn: [
+    "Today I'm washing the ___.",
+    'First, I pick off the ___.',
+    'Then, I wash the vegetables in ___.',
+    'Next, I put them in the ___.',
+    'Mom cuts the ___ with a knife.',
+    'Finally, we eat ___.',
+  ],
+  tips: {
+    look: 'Mở tủ lạnh hoặc đi chợ, chỉ từng loại rau cho bé gọi tên. Số nhiều: carrot → carrots, nhưng tomato → tomatoes, potato → potatoes (thêm -es).',
+    sentence: '"There are some carrots" dùng cho nhiều củ. Một củ thì nói "There is a carrot".',
+    ask: 'Hỏi "How many…?" lúc bé đang nhặt rau, để bé vừa đếm vừa nói.',
+    play: 'Giao bé nhặt và rửa rau thật trước bữa tối, vừa làm vừa nói "I\'m washing…". Dao luôn để mẹ cầm.',
+  },
+};
