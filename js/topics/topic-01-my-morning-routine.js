@@ -3,13 +3,12 @@
 // Field guide for every topic file:
 //   number, title, icon   must match the entry in topic-catalog.js
 //   sticker               emoji the child earns on finishing the lesson
-//   words                 Look & Say cards; also used by What's Missing? and Match (keep 6+ words)
+//   words                 Look & Say cards; also used by Match (keep 4+ words)
 //   sentences             Make a Sentence: before + [picture blank] + after; options swap the blank
-//                         (an option may add `hint`, e.g. '6:00', shown beside the picture)
+//                         (an option may add `hint`, e.g. '6:00', shown beside the picture);
+//                         every option also becomes a Picture Talk card
 //   questions             Ask & Answer: ask (parent reads) + answer (hint for the child)
 //   order                 optional: a sequence for Put in Order (null hides the game)
-//   actions               optional: Act It Out cards { emoji, act (for the parent), answer }
-//   actPrompt, actReply   optional: what the parent asks / replies in Act It Out
 //   myTurn                My Turn sentence frame; ___ marks a blank
 //   tips                  optional parent tips per step: look, sentence, ask, play, myTurn
 export default {
@@ -70,17 +69,6 @@ export default {
     { emoji: '🍳', text: 'have breakfast' },
     { emoji: '👟', text: 'put on my shoes' },
     { emoji: '🏫', text: 'go to school' },
-  ],
-  actPrompt: 'What am I doing?',
-  actReply: 'Yes, I am!',
-  actions: [
-    { emoji: '⏰', act: 'Diễn: vươn vai, ngáp, mở mắt', answer: 'Are you waking up?' },
-    { emoji: '🪥', act: 'Diễn: đánh răng', answer: 'Are you brushing your teeth?' },
-    { emoji: '🧼', act: 'Diễn: rửa mặt', answer: 'Are you washing your face?' },
-    { emoji: '💇', act: 'Diễn: chải tóc', answer: 'Are you combing your hair?' },
-    { emoji: '👕', act: 'Diễn: mặc áo', answer: 'Are you getting dressed?' },
-    { emoji: '🍳', act: 'Diễn: ăn sáng', answer: 'Are you having breakfast?' },
-    { emoji: '👟', act: 'Diễn: đi giày', answer: 'Are you putting on your shoes?' },
   ],
   myTurn: [
     'I wake up at ___.',

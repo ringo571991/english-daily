@@ -30,32 +30,15 @@
 .tile-emoji { font-size: 3rem; line-height: 1; }
 .tile-text { font-size: 1rem; font-weight: 800; }
 
-/* What's Missing? */
-.missing-grid { display: grid; grid-template-columns: repeat(3, 170px); gap: 16px; }
-.missing-cell {
-  height: 150px; border-radius: 26px; background: var(--card);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  box-shadow: 0 6px 0 var(--soft-shadow); font-size: 3.4rem;
-}
-.cell-emoji { font-size: 4rem; line-height: 1; }
-.cell-text { font-size: 1.1rem; font-weight: 800; }
-.missing-cell.is-hidden { background: #f1e4cf; }
-.missing-cell.is-question { background: #ffe8cc; animation: pulse 1.2s ease-in-out infinite; }
-.missing-cell.is-answer { outline: 6px solid var(--good); animation: pop .4s ease-out; }
-
-/* Act It Out */
-.act-card {
-  width: min(620px, 90vw); min-height: 300px; padding: 30px;
+/* Picture Talk */
+.talk-card {
+  width: min(560px, 90vw); min-height: 300px; padding: 28px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  border-radius: 36px; background: var(--card); box-shadow: 0 10px 0 var(--soft-shadow);
-  text-align: center; font-size: 1.3rem; font-weight: 700;
+  border-radius: 36px; background: var(--card); box-shadow: 0 10px 0 var(--soft-shadow); text-align: center;
 }
-.act-card.act-parent { background: var(--parent-bg); }
-.act-big { font-size: 6rem; line-height: 1; }
-.act-instruction { font-size: 1.7rem; font-weight: 800; }
-.act-answer-small { color: var(--muted); }
-.act-prompt { font-size: 2.4rem; font-weight: 800; }
-.act-reply { font-size: 1.6rem; color: var(--good); font-weight: 800; }
+.talk-emoji { font-size: 8rem; line-height: 1; }
+.talk-hint { font-size: 1.8rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.talk-sentence { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; color: var(--primary-shadow); animation: pop .35s ease-out; }
 
 /* Match */
 .match-board { display: flex; gap: 60px; }

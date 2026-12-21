@@ -42,15 +42,6 @@ export default {
     { ask: 'Can you help me, please?', answer: 'Yes, of course!' },
   ],
   order: null,
-  actPrompt: 'What do you say?',
-  actions: [
-    { emoji: '🎁', act: 'Đưa cho bé một món quà', answer: 'Thank you!' },
-    { emoji: '🦶', act: 'Giả vờ bị bé giẫm vào chân, kêu "Ouch!"', answer: "I'm sorry!" },
-    { emoji: '🍪', act: 'Cầm bánh quy, nhìn bé, chờ bé xin', answer: 'Can I have a cookie, please?' },
-    { emoji: '🚪', act: 'Đứng chắn lối đi của bé', answer: 'Excuse me!' },
-    { emoji: '📦', act: 'Bê một thùng thật nặng, tỏ ra vất vả', answer: 'Can I help you?' },
-    { emoji: '💐', act: 'Nói "Thank you!" với bé', answer: "You're welcome!" },
-  ],
   myTurn: [
     'When I want something, I say: "___, please."',
     'When someone gives me a present, I say: "___."',
@@ -61,6 +52,5 @@ export default {
     look: 'Bài này dùng được ngay ngoài đời: cả ngày hôm nay, bé xin gì thì nhắc bé nói "please".',
     sentence: '"please" đứng cuối câu, trước nó có dấu phẩy.',
     ask: 'Đây là thẻ tình huống: bố mẹ nói câu trên thẻ như đang diễn, bé đáp lại.',
-    play: 'Act It Out: bố mẹ diễn tình huống, bé nói câu phù hợp.',
   },
 };

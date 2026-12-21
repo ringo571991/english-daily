@@ -43,18 +43,6 @@ export default {
     { ask: 'When are you happy?', answer: "I'm happy when I … (play with my friends)" },
   ],
   order: null,
-  actPrompt: 'How do I feel?',
-  actReply: 'Yes, I am! 😊',
-  actions: [
-    { emoji: '😊', act: 'Diễn: vui vẻ, cười thật tươi', answer: 'Are you happy?' },
-    { emoji: '😢', act: 'Diễn: buồn, giả vờ khóc', answer: 'Are you sad?' },
-    { emoji: '😠', act: 'Diễn: tức giận, khoanh tay, dậm chân', answer: 'Are you angry?' },
-    { emoji: '😴', act: 'Diễn: mệt, ngáp dài', answer: 'Are you tired?' },
-    { emoji: '😨', act: 'Diễn: sợ hãi, run rẩy', answer: 'Are you scared?' },
-    { emoji: '😲', act: 'Diễn: ngạc nhiên, há miệng tròn mắt', answer: 'Are you surprised?' },
-    { emoji: '😋', act: 'Diễn: đói, xoa bụng', answer: 'Are you hungry?' },
-    { emoji: '🥤', act: 'Diễn: khát, giả vờ uống nước ừng ực', answer: 'Are you thirsty?' },
-  ],
   myTurn: [
     'Today I feel ___.',
     'I feel ___ because ___.',
@@ -66,7 +54,6 @@ export default {
     look: 'Cho bé làm nét mặt theo từng từ. Vừa nói vừa diễn sẽ nhớ lâu hơn.',
     sentence: 'Bé hay nói "I am feel happy". Đúng là "I feel happy" hoặc "I am happy".',
     ask: 'Câu trả lời ngắn "Yes, I am" chưa đủ: khuyến khích bé nói thêm một câu nữa.',
-    play: 'Act It Out rất hợp bài này: bố mẹ diễn nét mặt, bé hỏi "Are you sad?"',
     myTurn: '"because" là kiến thức Movers. Bé chưa nói được thì bỏ qua câu đó.',
   },
 };

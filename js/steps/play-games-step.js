@@ -1,16 +1,14 @@
-// Step 4 · Play: a menu of sound-free games. Games needing extra topic data
-// (an ordered sequence, acting cards) only appear when the topic provides it.
+// Step 4 · Play: a menu of sound-free games. Put in Order only appears when the
+// topic provides an ordered sequence.
 import { h } from '../dom-helpers.js';
 import { renderPutInOrder } from '../games/put-in-order-game.js';
-import { renderWhatsMissing } from '../games/whats-missing-game.js';
-import { renderActItOut } from '../games/act-it-out-game.js';
+import { renderPictureTalk } from '../games/picture-talk-game.js';
 import { renderMatch } from '../games/match-picture-word-game.js';
 
 export function renderPlay(container, topic) {
   const games = [
     topic.order?.length && { name: 'Put in Order', icon: '🔢', vi: 'Xếp tranh theo thứ tự', render: renderPutInOrder },
-    { name: "What's Missing?", icon: '🙈', vi: 'Tranh nào biến mất?', render: renderWhatsMissing },
-    topic.actions?.length && { name: 'Act It Out', icon: '🎭', vi: 'Bố mẹ diễn, bé đoán', render: renderActItOut },
+    { name: 'Picture Talk', icon: '🖼️', vi: 'Nhìn tranh, nói cả câu', render: renderPictureTalk },
     { name: 'Match', icon: '🔗', vi: 'Ghép tranh với chữ', render: renderMatch },
   ].filter(Boolean);
 

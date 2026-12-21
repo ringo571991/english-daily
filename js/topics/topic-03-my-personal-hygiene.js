@@ -46,16 +46,6 @@ export default {
     { emoji: '💦', text: 'rinse my hands' },
     { emoji: '🧻', text: 'dry my hands' },
   ],
-  actPrompt: 'What am I doing?',
-  actReply: 'Yes, I am!',
-  actions: [
-    { emoji: '🙌', act: 'Diễn: rửa tay', answer: 'Are you washing your hands?' },
-    { emoji: '🚿', act: 'Diễn: tắm vòi sen', answer: 'Are you having a shower?' },
-    { emoji: '🪥', act: 'Diễn: đánh răng', answer: 'Are you brushing your teeth?' },
-    { emoji: '🧴', act: 'Diễn: gội đầu', answer: 'Are you washing your hair?' },
-    { emoji: '💅', act: 'Diễn: cắt móng tay', answer: 'Are you cutting your nails?' },
-    { emoji: '🧻', act: 'Diễn: lau khô tay', answer: 'Are you drying your hands?' },
-  ],
   myTurn: [
     'I wash my hands before ___.',
     'I wash my hands after ___.',

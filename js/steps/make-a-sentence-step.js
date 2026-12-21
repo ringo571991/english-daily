@@ -1,8 +1,7 @@
 // Step 2 · Make a Sentence: a model sentence with a picture in the blank.
 // Swapping the picture makes the child build a new sentence from the same pattern.
 import { h } from '../dom-helpers.js';
-
-const STARTS_WITH_PUNCTUATION = /^[.,!?]/;
+import { spaceBeforeAfter } from '../sentence-text.js';
 
 export function renderMakeASentence(container, topic) {
   let sentenceIndex = 0;
@@ -21,7 +20,7 @@ export function renderMakeASentence(container, topic) {
     revealed ? h('span', { class: 'blank-text' }, option.text) : null);
 
     const after = sentence.after || '';
-    const gapAfter = after && !STARTS_WITH_PUNCTUATION.test(after) ? ' ' : '';
+    const gapAfter = spaceBeforeAfter(after);
 
     container.replaceChildren(
       h('p', { class: 'step-counter' }, `Sentence ${sentenceIndex + 1} / ${topic.sentences.length}`),

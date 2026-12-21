@@ -40,7 +40,6 @@ export default {
     { ask: 'What do you like doing?', answer: 'I like … (drawing, reading books…)' },
   ],
   order: null,
-  actions: null,
   myTurn: [
     'Hello! My name is ___.',
     'I am ___ years old.',
