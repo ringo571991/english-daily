@@ -21,7 +21,7 @@ export const LESSON_STEPS = [
   },
   {
     key: 'play', icon: '🎲', name: 'Play', render: renderPlay,
-    tip: 'Chọn một trò. Picture Talk: bé nhìn tranh và nói cả câu. Câu mẫu chỉ để tham khảo, bé nói câu khác mà đúng thì vẫn bấm "✓ Bé nói được".',
+    tip: 'Chọn một trò. Picture Talk: bé nhìn tranh và nói cả câu. Câu mẫu chỉ để tham khảo, bé nói câu khác mà đúng thì vẫn bấm "✓ Bé nói được". Trò xếp thứ tự: nếu bé xếp khác mà vẫn hợp lý (nhà mình làm khác), khen bé rồi giải thích thứ tự trong bài.',
   },
   {
     key: 'myTurn', icon: '🎤', name: 'My Turn', render: renderMyTurn,

@@ -27,6 +27,11 @@
 .slot-number { font-size: 2rem; font-weight: 800; color: #d8c4a5; }
 .order-tile { border: none; background: var(--card); color: var(--ink); box-shadow: 0 6px 0 var(--soft-shadow); cursor: pointer; }
 .order-tile.is-used { visibility: hidden; }
+.order-slots.is-long, .order-tiles.is-long { display: grid; grid-template-columns: repeat(6, minmax(0, 150px)); justify-content: center; width: 100%; gap: 10px; }
+.is-long .order-slot, .is-long .order-tile { width: auto; min-height: 92px; padding: 6px 4px; gap: 4px; }
+.is-long .tile-emoji { font-size: 2.1rem; }
+.is-long .tile-text { font-size: .9rem; }
+.is-long .slot-number { font-size: 1.6rem; }
 .tile-emoji { font-size: 3rem; line-height: 1; }
 .tile-text { font-size: 1rem; font-weight: 800; }
 

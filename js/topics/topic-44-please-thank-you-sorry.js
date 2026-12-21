@@ -41,7 +41,6 @@ export default {
     { ask: 'What do you say when you want some water?', answer: 'Can I have some water, please?' },
     { ask: 'Can you help me, please?', answer: 'Yes, of course!' },
   ],
-  order: null,
   myTurn: [
     'When I want something, I say: "___, please."',
     'When someone gives me a present, I say: "___."',

@@ -1,5 +1,5 @@
-// Step 4 · Play: a menu of sound-free games. Put in Order only appears when the
-// topic provides an ordered sequence.
+// Step 4 · Play: a menu of sound-free games. Each procedure in the topic's `orders`
+// becomes its own Put in Order game.
 import { h } from '../dom-helpers.js';
 import { renderPutInOrder } from '../games/put-in-order-game.js';
 import { renderPictureTalk } from '../games/picture-talk-game.js';
@@ -7,10 +7,15 @@ import { renderMatch } from '../games/match-picture-word-game.js';
 
 export function renderPlay(container, topic) {
   const games = [
-    topic.order?.length && { name: 'Put in Order', icon: '🔢', vi: 'Xếp tranh theo thứ tự', render: renderPutInOrder },
+    ...(topic.orders || []).filter((procedure) => procedure.steps?.length).map((procedure) => ({
+      name: procedure.title,
+      icon: '🔢',
+      vi: `Xếp ${procedure.steps.length} bước theo thứ tự`,
+      render: (area) => renderPutInOrder(area, procedure),
+    })),
     { name: 'Picture Talk', icon: '🖼️', vi: 'Nhìn tranh, nói cả câu', render: renderPictureTalk },
     { name: 'Match', icon: '🔗', vi: 'Ghép tranh với chữ', render: renderMatch },
-  ].filter(Boolean);
+  ];
 
   let cleanupGame = null;
 

@@ -3,7 +3,7 @@ export default {
   number: 3,
   title: 'My Personal Hygiene',
   icon: '🧼',
-  sticker: '🫧',
+  sticker: '🧽',
   words: [
     { emoji: '🧼', text: 'soap' },
     { emoji: '🙌', text: 'wash my hands' },
@@ -38,13 +38,34 @@ export default {
     { ask: 'What do you need to wash your hands?', answer: 'I need soap and water.' },
     { ask: 'What do you use to wash your hair?', answer: 'I use shampoo.' },
   ],
-  order: [
-    { emoji: '🚰', text: 'turn on the water' },
-    { emoji: '💧', text: 'wet my hands' },
-    { emoji: '🧼', text: 'use soap' },
-    { emoji: '👐', text: 'rub my hands' },
-    { emoji: '💦', text: 'rinse my hands' },
-    { emoji: '🧻', text: 'dry my hands' },
+  orders: [
+    {
+      title: 'How I wash my hands',
+      steps: [
+        { emoji: '🚰', text: 'Turn on the water' },
+        { emoji: '💧', text: 'Wet my hands' },
+        { emoji: '🧼', text: 'Put some soap on my hands' },
+        { emoji: '👐', text: 'Rub my hands together' },
+        { emoji: '🖐️', text: 'Rub between my fingers and under my nails' },
+        { emoji: '💦', text: 'Rinse off the soap' },
+        { emoji: '🚱', text: 'Turn off the water' },
+        { emoji: '🧻', text: 'Dry my hands with a towel' },
+      ],
+    },
+    {
+      title: 'How I brush my teeth',
+      steps: [
+        { emoji: '🪥', text: 'Take my toothbrush' },
+        { emoji: '🧴', text: 'Put toothpaste on my toothbrush' },
+        { emoji: '😁', text: 'Brush my front teeth' },
+        { emoji: '🦷', text: 'Brush my back teeth' },
+        { emoji: '👅', text: 'Brush my tongue last' },
+        { emoji: '💦', text: 'Spit out the toothpaste' },
+        { emoji: '💧', text: 'Rinse my mouth with water' },
+        { emoji: '🚰', text: 'Wash my toothbrush' },
+        { emoji: '🥤', text: 'Put my toothbrush back in the cup' },
+      ],
+    },
   ],
   myTurn: [
     'I wash my hands before ___.',
@@ -57,6 +78,6 @@ export default {
     look: 'Có thể mang xà phòng, bàn chải thật ra cho bé cầm và nói.',
     sentence: '"have a shower" (Anh-Anh) và "take a shower" (Anh-Mỹ) đều đúng.',
     ask: '"two times a day" hay "twice a day" đều được. Bé lớp 2 nói "two times" là ổn.',
-    play: 'Put in Order ở bài này là 6 bước rửa tay. Xếp xong cho bé vừa nói vừa rửa tay thật.',
+    play: 'Có 2 quy trình: rửa tay và đánh răng. Xếp xong, cho bé vừa nói từng bước vừa làm thật ở bồn rửa.',
   },
 };

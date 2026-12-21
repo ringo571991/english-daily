@@ -39,7 +39,6 @@ export default {
     { ask: "What's your favorite color?", answer: 'My favorite color is …' },
     { ask: 'What do you like doing?', answer: 'I like … (drawing, reading books…)' },
   ],
-  order: null,
   myTurn: [
     'Hello! My name is ___.',
     'I am ___ years old.',

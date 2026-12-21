@@ -1,9 +1,14 @@
-// Game · Put in Order: tap the pictures in the right sequence (morning routine, washing hands…).
+// Game · Put in Order: tap the pictures of a procedure in the right sequence
+// (getting dressed, washing hands, packing a school bag…). Long procedures get smaller tiles.
 import { h, shuffle, shakeElement, doneBanner } from '../dom-helpers.js';
 
-export function renderPutInOrder(container, topic) {
+const LONG_PROCEDURE = 6;
+
+// `procedure` is one entry of a topic's `orders`: { title, steps: [{ emoji, text }] }.
+export function renderPutInOrder(container, procedure) {
   function start() {
-    const steps = topic.order;
+    const { steps } = procedure;
+    const sizeClass = steps.length > LONG_PROCEDURE ? 'is-long' : '';
     let next = 0;
     const slots = steps.map((_, i) => h('div', { class: 'order-slot' }, h('span', { class: 'slot-number' }, i + 1)));
     const tiles = shuffle(steps.map((step, index) => ({ ...step, index }))).map((step) => {
@@ -13,10 +18,10 @@ export function renderPutInOrder(container, topic) {
       return tile;
     });
 
-    const tilesRow = h('div', { class: 'order-tiles' }, tiles);
+    const tilesRow = h('div', { class: `order-tiles ${sizeClass}` }, tiles);
     container.replaceChildren(
       h('p', { class: 'game-hint' }, 'What comes first? Tap the pictures in order.'),
-      h('div', { class: 'order-slots' }, slots),
+      h('div', { class: `order-slots ${sizeClass}` }, slots),
       tilesRow);
 
     function pick(step, tile) {
@@ -33,7 +38,7 @@ export function renderPutInOrder(container, topic) {
       next += 1;
       if (next === steps.length) {
         tilesRow.remove();
-        container.append(doneBanner('Well done! Now say it: "First, I… Then, I…"', start, '🔁 Chơi lại'));
+        container.append(doneBanner('Well done! Now tell every step: "First… Then… Next… After that… Finally…"', start, '🔁 Chơi lại'));
       }
     }
   }

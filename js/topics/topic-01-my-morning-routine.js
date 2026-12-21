@@ -8,7 +8,8 @@
 //                         (an option may add `hint`, e.g. '6:00', shown beside the picture);
 //                         every option also becomes a Picture Talk card
 //   questions             Ask & Answer: ask (parent reads) + answer (hint for the child)
-//   order                 optional: a sequence for Put in Order (null hides the game)
+//   orders                optional: procedures for Put in Order, each { title, steps: [{ emoji, text }] };
+//                         list every small step, the child likes to describe each detail
 //   myTurn                My Turn sentence frame; ___ marks a blank
 //   tips                  optional parent tips per step: look, sentence, ask, play, myTurn
 export default {
@@ -54,21 +55,28 @@ export default {
     },
   ],
   questions: [
-    { ask: 'What time do you get up?', answer: 'I get up at …' },
+    { ask: 'What time do you wake up?', answer: 'I wake up at …' },
     { ask: 'What do you do first?', answer: 'First, I …' },
     { ask: 'What do you do next?', answer: 'Then, I …' },
     { ask: 'What do you have for breakfast?', answer: 'I have … for breakfast.' },
     { ask: 'Who do you have breakfast with?', answer: 'I have breakfast with my …' },
     { ask: 'How do you go to school?', answer: 'I go to school by …' },
   ],
-  order: [
-    { emoji: '⏰', text: 'wake up' },
-    { emoji: '🪥', text: 'brush my teeth' },
-    { emoji: '🧼', text: 'wash my face' },
-    { emoji: '👕', text: 'get dressed' },
-    { emoji: '🍳', text: 'have breakfast' },
-    { emoji: '👟', text: 'put on my shoes' },
-    { emoji: '🏫', text: 'go to school' },
+  orders: [
+    {
+      title: 'My morning, step by step',
+      steps: [
+        { emoji: '⏰', text: 'Wake up and turn off the alarm' },
+        { emoji: '🛏️', text: 'Get out of bed' },
+        { emoji: '🚽', text: 'Go to the toilet' },
+        { emoji: '🪥', text: 'Wash my face and brush my teeth' },
+        { emoji: '💇', text: 'Comb my hair' },
+        { emoji: '👕', text: 'Take off my pyjamas and get dressed' },
+        { emoji: '🍳', text: 'Have breakfast' },
+        { emoji: '👟', text: 'Put on my shoes' },
+        { emoji: '🏫', text: 'Go to school' },
+      ],
+    },
   ],
   myTurn: [
     'I wake up at ___.',

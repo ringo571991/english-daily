@@ -42,7 +42,6 @@ export default {
     { ask: 'What do you do when you are sad?', answer: 'When I am sad, I …' },
     { ask: 'When are you happy?', answer: "I'm happy when I … (play with my friends)" },
   ],
-  order: null,
   myTurn: [
     'Today I feel ___.',
     'I feel ___ because ___.',
