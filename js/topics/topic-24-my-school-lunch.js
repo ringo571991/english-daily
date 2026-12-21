@@ -6,12 +6,16 @@ export default {
   sticker: '🍙',
   words: [
     { emoji: '🍚', text: 'rice' },
-    { emoji: '🍲', text: 'soup' },
-    { emoji: '🍗', text: 'chicken' },
+    { emoji: '🍛', text: 'fried rice' },
+    { emoji: '🍗', text: 'fried chicken' },
+    { emoji: '🥓', text: 'fried pork' },
+    { emoji: '🍳', text: 'fried egg' },
+    { emoji: '🥚', text: 'boiled egg' },
+    { emoji: '🥬', text: 'boiled vegetables' },
     { emoji: '🐟', text: 'fish' },
-    { emoji: '🥩', text: 'meat' },
-    { emoji: '🥦', text: 'vegetables' },
-    { emoji: '🥚', text: 'egg' },
+    { emoji: '🌯', text: 'spring rolls' },
+    { emoji: '🍲', text: 'soup' },
+    { emoji: '🍜', text: 'noodle soup' },
     { emoji: '🍉', text: 'fruit' },
     { emoji: '🥢', text: 'chopsticks' },
     { emoji: '🥄', text: 'spoon' },
@@ -19,11 +23,15 @@ export default {
   sentences: [
     {
       before: 'For lunch, I have', after: '.',
-      options: [{ emoji: '🍗', text: 'rice and chicken' }, { emoji: '🐟', text: 'rice and fish' }, { emoji: '🍜', text: 'noodle soup' }, { emoji: '🥚', text: 'eggs and vegetables' }],
+      options: [{ emoji: '🍗', text: 'rice and fried chicken' }, { emoji: '🥓', text: 'rice and fried pork' }, { emoji: '🍛', text: 'fried rice' }, { emoji: '🍳', text: 'a fried egg' }, { emoji: '🥬', text: 'boiled vegetables' }],
     },
     {
       before: 'My favorite school lunch is', after: '.',
-      options: [{ emoji: '🍗', text: 'fried chicken' }, { emoji: '🍜', text: 'noodle soup' }, { emoji: '🥟', text: 'dumplings' }, { emoji: '🍛', text: 'rice with meat' }],
+      options: [{ emoji: '🍗', text: 'fried chicken' }, { emoji: '🍛', text: 'fried rice' }, { emoji: '🍜', text: 'noodle soup' }, { emoji: '🌯', text: 'spring rolls' }],
+    },
+    {
+      before: 'With my rice, I have', after: '.',
+      options: [{ emoji: '🍲', text: 'some soup' }, { emoji: '🐟', text: 'some fish' }, { emoji: '🥚', text: 'a boiled egg' }, { emoji: '🥬', text: 'some boiled vegetables' }],
     },
     {
       before: 'I eat with', after: '.',
@@ -43,6 +51,7 @@ export default {
     { ask: 'What do you have for lunch today?', answer: 'Today I have … and …' },
     { ask: "What's your favorite school lunch?", answer: 'My favorite school lunch is …' },
     { ask: 'Do you eat vegetables?', answer: "Yes, I do. / No, I don't." },
+    { ask: 'Do you like fried rice or noodle soup?', answer: 'I like …' },
     { ask: 'Who do you sit with at lunch?', answer: 'I sit with my friend …' },
     { ask: 'What do you do after lunch?', answer: 'After lunch, I … and then I have a nap.' },
   ],
@@ -72,7 +81,7 @@ export default {
     'After lunch, I ___ and then I ___.',
   ],
   tips: {
-    look: 'Bữa tối có thể chỉ vào món trên mâm và hỏi bé tên tiếng Anh.',
+    look: '"fried" là rán/chiên (fried egg = trứng rán, fried rice = cơm rang), "boiled" là luộc. Bữa cơm ở nhà chỉ vào từng món và hỏi bé tên tiếng Anh.',
     sentence: '"I don\'t like…" là câu phủ định. Nhắc bé không nói "I no like".',
     ask: 'Chiều đón bé về, hỏi luôn "What did you have for lunch?" để bé trả lời "I had…". Đây là quá khứ đơn, bước đệm cho Movers.',
     play: 'Hỏi bé ở trường các bước có giống trong trò không. Bé kể thêm chi tiết là rất tốt.',

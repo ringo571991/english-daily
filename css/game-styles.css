@@ -43,6 +43,8 @@
 }
 .talk-emoji { font-size: 8rem; line-height: 1; }
 .talk-hint { font-size: 1.8rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.talk-word { font-size: 2rem; font-weight: 800; color: var(--ink); }
+.talk-frame { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 800; color: var(--muted); animation: pop .35s ease-out; }
 .talk-sentence { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; color: var(--primary-shadow); animation: pop .35s ease-out; }
 
 /* Match */

@@ -10,16 +10,16 @@ export default {
     { emoji: '📖', text: 'Vietnamese' },
     { emoji: '🎨', text: 'Art' },
     { emoji: '🎵', text: 'Music' },
-    { emoji: '⚽', text: 'PE' },
+    { emoji: '⚽', text: 'Sport' },
     { emoji: '🔬', text: 'Science' },
-    { emoji: '💻', text: 'IT' },
+    { emoji: '📚', text: 'Reading' },
     { emoji: '👩‍🏫', text: 'teacher' },
     { emoji: '🏫', text: 'classroom' },
   ],
   sentences: [
     {
       before: 'My favorite subject is', after: '.',
-      options: [{ emoji: '🔢', text: 'Maths' }, { emoji: '🔤', text: 'English' }, { emoji: '🎨', text: 'Art' }, { emoji: '🎵', text: 'Music' }, { emoji: '⚽', text: 'PE' }],
+      options: [{ emoji: '🔢', text: 'Maths' }, { emoji: '🔤', text: 'English' }, { emoji: '🎨', text: 'Art' }, { emoji: '🎵', text: 'Music' }, { emoji: '⚽', text: 'Sport' }],
     },
     {
       before: 'I have English on', after: '.',
