@@ -1,0 +1,48 @@
+// Hash router: #/ · #/lesson/1/2 · #/reward/1 · #/stickers · #/parent
+// Hash routes work on GitHub Pages without any server configuration.
+import { h } from './dom-helpers.js';
+import { requestPersistentStorage } from './progress-storage.js';
+import { renderHome } from './screens/home-map-screen.js';
+import { renderLesson } from './screens/lesson-screen.js';
+import { renderReward } from './screens/reward-screen.js';
+import { renderStickerBook } from './screens/sticker-book-screen.js';
+import { renderParentCorner } from './screens/parent-corner-screen.js';
+
+const ROUTES = [
+  [/^#?\/?$/, renderHome],
+  [/^#\/lesson\/(\d+)(?:\/(\d+))?$/, renderLesson],
+  [/^#\/reward\/(\d+)$/, renderReward],
+  [/^#\/stickers$/, renderStickerBook],
+  [/^#\/parent$/, renderParentCorner],
+];
+
+let cleanupCurrent = null;
+
+function route() {
+  if (typeof cleanupCurrent === 'function') cleanupCurrent();
+  cleanupCurrent = null;
+
+  const app = document.getElementById('app');
+  app.replaceChildren();
+  const hash = location.hash || '#/';
+
+  for (const [pattern, render] of ROUTES) {
+    const match = hash.match(pattern);
+    if (!match) continue;
+    try {
+      cleanupCurrent = render(app, ...match.slice(1).filter((part) => part !== undefined));
+    } catch (err) {
+      console.error(err);
+      app.replaceChildren(h('div', { class: 'error-view' },
+        h('p', {}, 'Có lỗi khi mở trang này.'),
+        h('a', { class: 'btn', href: '#/' }, '🏠 Về trang chủ')));
+    }
+    window.scrollTo(0, 0);
+    return;
+  }
+  location.hash = '#/';
+}
+
+window.addEventListener('hashchange', route);
+requestPersistentStorage();
+route();

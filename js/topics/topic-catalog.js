@@ -1,0 +1,72 @@
+// The full 50-topic roadmap shown on the home map, ordered by grammar difficulty.
+// Topics without a content file appear as "Sắp có" (coming soon).
+
+const t = (number, icon, title, titleVi) => ({ number, icon, title, titleVi });
+
+export const STAGES = [
+  {
+    id: 1, icon: '🌱', title: 'Stage 1 · Warm Up', titleVi: 'Chặng 1 · Khởi động',
+    topics: [
+      t(45, '🙋', 'Introducing Myself', 'Giới thiệu bản thân'),
+      t(41, '😊', 'How Do I Feel Today?', 'Hôm nay em thấy thế nào?'),
+      t(44, '🙏', 'Please, Thank You and Sorry', 'Làm ơn, cảm ơn, xin lỗi'),
+      t(1, '🌅', 'My Morning Routine', 'Thói quen buổi sáng'),
+      t(3, '🧼', 'My Personal Hygiene', 'Vệ sinh cá nhân'),
+      t(4, '👕', 'Choosing My Clothes', 'Chọn quần áo'),
+      t(5, '🎒', 'Getting Ready for School', 'Chuẩn bị đi học'),
+      t(2, '🛏️', 'Getting Ready for Bed', 'Chuẩn bị đi ngủ'),
+      t(23, '📚', 'My Favorite Subject', 'Môn học yêu thích'),
+      t(24, '🍱', 'My School Lunch', 'Bữa trưa ở trường'),
+      t(37, '🌦️', 'What Is the Weather Like Today?', 'Thời tiết hôm nay'),
+      t(36, '🍂', 'My Favorite Season', 'Mùa yêu thích'),
+      t(28, '🧸', 'Playing with Toys', 'Chơi đồ chơi'),
+      t(27, '🖍️', 'Drawing and Coloring', 'Vẽ và tô màu'),
+      t(30, '⚽', 'My Favorite Sport', 'Môn thể thao yêu thích'),
+    ],
+  },
+  {
+    id: 2, icon: '🌿', title: 'Stage 2 · Grow', titleVi: 'Chặng 2 · Mở rộng',
+    topics: [
+      t(6, '🧹', 'Cleaning My Room', 'Dọn dẹp phòng'),
+      t(7, '🧽', 'Helping Mom Clean the House', 'Giúp mẹ dọn nhà'),
+      t(8, '🧺', 'Doing the Laundry', 'Giặt và phơi quần áo'),
+      t(9, '🍽️', 'Washing the Dishes', 'Rửa bát'),
+      t(10, '🪴', 'Taking Care of Plants', 'Chăm sóc cây'),
+      t(11, '🍳', 'Cooking with My Mom', 'Nấu ăn cùng mẹ'),
+      t(12, '🥕', 'Washing and Preparing Vegetables', 'Rửa và chuẩn bị rau củ'),
+      t(13, '🥪', 'Making My Own Breakfast', 'Tự làm bữa sáng'),
+      t(14, '🍪', 'Baking Cookies with My Family', 'Làm bánh quy cùng gia đình'),
+      t(15, '🎂', 'Decorating a Birthday Cake', 'Trang trí bánh sinh nhật'),
+      t(16, '👧', 'Playing with My Sister', 'Chơi với em gái'),
+      t(17, '🧑‍🏫', 'Teaching My Little Sister', 'Dạy em gái'),
+      t(18, '🍲', 'Having Dinner with My Family', 'Ăn tối cùng gia đình'),
+      t(19, '📺', 'Watching TV with My Family', 'Xem TV cùng gia đình'),
+      t(20, '👨‍👩‍👧', 'My Favorite Family Activity', 'Hoạt động gia đình yêu thích'),
+      t(21, '🤸', 'Playing with My Friends', 'Chơi với bạn bè'),
+      t(22, '🎲', 'Playing Games at School', 'Chơi trò chơi ở trường'),
+      t(25, '🤝', 'Helping My Friends', 'Giúp đỡ bạn bè'),
+      t(26, '📖', 'Reading My Favorite Books', 'Đọc sách yêu thích'),
+      t(29, '🎤', 'Singing and Dancing', 'Hát và nhảy múa'),
+      t(38, '🌻', 'My Little Garden', 'Khu vườn nhỏ'),
+      t(39, '🐶', 'Taking Care of My Pet', 'Chăm sóc thú cưng'),
+      t(40, '♻️', 'Keeping Our Environment Clean', 'Giữ môi trường sạch đẹp'),
+      t(43, '👩‍🏫', 'Talking to My Teacher', 'Trò chuyện với cô giáo'),
+    ],
+  },
+  {
+    id: 3, icon: '🌳', title: 'Stage 3 · Movers', titleVi: 'Chặng 3 · Lên Movers',
+    topics: [
+      t(31, '🛒', 'Going Shopping with Mom', 'Đi mua sắm cùng mẹ'),
+      t(32, '🌳', 'A Day at the Park', 'Một ngày ở công viên'),
+      t(33, '🍉', 'Having a Picnic', 'Đi dã ngoại'),
+      t(34, '🦁', 'Visiting the Zoo', 'Đi sở thú'),
+      t(35, '🧳', 'My Last Family Trip', 'Chuyến đi gần đây cùng gia đình'),
+      t(42, '🎉', 'My Best Birthday Ever', 'Sinh nhật đáng nhớ nhất'),
+      t(46, '👩‍🚀', 'When I Grow Up', 'Khi em lớn lên'),
+      t(47, '🏡', 'My Dream House', 'Ngôi nhà mơ ước'),
+      t(48, '👑', 'A Princess for One Day', 'Làm công chúa một ngày'),
+      t(49, '🌈', 'My Perfect Day', 'Một ngày hoàn hảo'),
+      t(50, '📝', 'Make Up My Own Story', 'Tự sáng tác câu chuyện'),
+    ],
+  },
+];
