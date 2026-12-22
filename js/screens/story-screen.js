@@ -1,7 +1,7 @@
 // One daily story: read the two book pages with the narrator, then retell it.
 import { h, navigate } from '../dom-helpers.js';
 import { openWithSavedKey, loadStoryIndex, loadStory, loadErrorText } from '../private-lessons.js';
-import { findStory, neighbourStory, storyDate } from '../stories/story-calendar.js';
+import { findStory, neighbourStory, storyLabel } from '../stories/story-order.js';
 import { renderStoryRead } from '../stories/story-read.js';
 import { renderStoryTell } from '../stories/story-tell.js';
 
@@ -54,12 +54,12 @@ export function renderStory(app, monthText, dayText) {
 
     const link = (step, label) => {
       const other = neighbourStory(months, month, day, step);
-      return h('a', { class: 'step-tab', href: `#/stories/${other.month}/${other.story.day}` }, label(other.story.title));
+      return other && h('a', { class: 'step-tab', href: `#/stories/${other.month.month}/${other.story.day}` }, label(other.story.title));
     };
     page.replaceChildren(
       h('header', { class: 'lesson-header' },
         h('a', { class: 'btn btn-soft btn-icon', href: '#/stories', 'aria-label': 'Về danh sách truyện' }, '←'),
-        h('h1', { class: 'lesson-title' }, `${storyDate(month, day)} · ${story.title}`),
+        h('h1', { class: 'lesson-title' }, `${storyLabel(month, day)} · ${story.title}`),
         tabs),
       stage,
       h('footer', { class: 'lesson-footer movers-footer' },

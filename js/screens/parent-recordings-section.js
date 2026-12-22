@@ -12,7 +12,7 @@ function clipTitle(source) {
   const movers = String(source).match(/^movers-(\d+)-(\d+)$/);
   if (movers) return `🎓 Movers · Tuần ${movers[1]} · Part ${movers[2]}`;
   const story = String(source).match(/^story-(\d+)-(\d+)$/);
-  if (story) return `📖 Truyện ngày ${story[2]}/${story[1]}`;
+  if (story) return `📖 Truyện · Book ${story[1]}, story ${story[2]}`;
   const topic = getTopic(source);
   return topic ? `${topic.icon} ${topic.title}` : `Topic ${source}`;
 }
