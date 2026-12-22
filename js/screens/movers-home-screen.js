@@ -3,7 +3,7 @@ import { h } from '../dom-helpers.js';
 import { loadProgress } from '../progress-storage.js';
 import { openWithSavedKey, openWithPassword, lockAgain } from '../private-lessons.js';
 
-const PARTS_PER_WEEK = 3;
+const DEFAULT_PARTS = 3; // for vaults locked before the part count was stored
 
 export function renderMoversHome(app) {
   let disposed = false;
@@ -74,8 +74,8 @@ export function renderMoversHome(app) {
   function showWeeks(index) {
     const done = loadProgress().movers;
     body.replaceChildren(
-      h('ol', { class: 'movers-weeks' }, index.map(({ week, title }) => {
-        const finished = Array.from({ length: PARTS_PER_WEEK }, (_, i) => Boolean(done[`${week}-${i + 1}`]));
+      h('ol', { class: 'movers-weeks' }, index.map(({ week, title, parts = DEFAULT_PARTS }) => {
+        const finished = Array.from({ length: parts }, (_, i) => Boolean(done[`${week}-${i + 1}`]));
         return h('li', {}, h('a', { class: 'movers-week', href: `#/movers/${week}/1` },
           h('strong', {}, `Week ${week}`),
           h('span', {}, title),

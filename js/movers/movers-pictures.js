@@ -9,5 +9,7 @@ export function moversPictures(part, activePanel) {
       class: `movers-picture ${isStory && activePanel != null && i !== activePanel ? 'is-dim' : ''}`,
     },
     h('img', { src, alt: isStory ? `Picture ${i + 1}` : 'Picture', draggable: 'false' }),
-    isStory ? h('span', { class: 'panel-number' }, i + 1) : null)));
+    isStory ? h('span', { class: 'panel-number' }, i + 1) : null,
+    // Names for the left and right picture when the source image does not print them.
+    (part.labels || []).map((label) => h('span', { class: 'panel-number' }, label)))));
 }
