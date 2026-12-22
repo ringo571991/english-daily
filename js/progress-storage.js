@@ -11,6 +11,7 @@ function defaults() {
     topics: {},      // { [topicNumber]: { stars, completions, lastDone, missedWords: { word: count } } }
     stickers: [],    // [{ id, emoji, x, y }]  x/y are % on the sticker page, null = not placed yet
     studyDays: [],   // ['2026-12-21', ...]
+    movers: {},      // { '<week>-<part>': times finished }
   };
 }
 
@@ -71,6 +72,26 @@ export function currentStreak(progress = loadProgress()) {
   return count;
 }
 
+// Only the first lesson of a day can extend the streak, so the bonus sticker is never duplicated.
+// Returns true when today earns the bonus sticker.
+function markStudyDay(progress, today) {
+  if (progress.studyDays.includes(today)) return false;
+  progress.studyDays.push(today);
+  const streak = currentStreak(progress);
+  if (streak === 0 || streak % STREAK_GOAL_DAYS !== 0) return false;
+  progress.stickers.push({ id: `streak-${today}`, emoji: STREAK_STICKER, x: null, y: null });
+  return true;
+}
+
+export function completeMoversPart(week, part) {
+  const progress = loadProgress();
+  const id = `${week}-${part}`;
+  progress.movers[id] = (progress.movers[id] || 0) + 1;
+  const streakSticker = markStudyDay(progress, todayKey());
+  saveProgress(progress);
+  return { streakSticker };
+}
+
 export function completeTopic(topicNumber, stars, stickerEmoji) {
   const progress = loadProgress();
   const today = todayKey();
@@ -89,15 +110,7 @@ export function completeTopic(topicNumber, stars, stickerEmoji) {
     result.newTopicSticker = true;
   }
 
-  // Only the first lesson of a day can extend the streak, so the bonus sticker is never duplicated.
-  if (!progress.studyDays.includes(today)) {
-    progress.studyDays.push(today);
-    const streak = currentStreak(progress);
-    if (streak > 0 && streak % STREAK_GOAL_DAYS === 0) {
-      progress.stickers.push({ id: `streak-${today}`, emoji: STREAK_STICKER, x: null, y: null });
-      result.streakSticker = true;
-    }
-  }
+  result.streakSticker = markStudyDay(progress, today);
   result.streak = currentStreak(progress);
   result.saved = saveProgress(progress);
   return result;

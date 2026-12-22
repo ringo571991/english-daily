@@ -1,0 +1,48 @@
+/* Movers speaking room: password form, week list, picture beside questions. */
+.movers-home { max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.movers-note { font-size: 1.3rem; font-weight: 700; text-align: center; padding: 40px 24px 0; }
+.movers-lock { width: min(460px, 100%); display: flex; flex-direction: column; gap: 6px; margin-top: 24px; }
+.movers-weeks { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.movers-week {
+  display: flex; flex-direction: column; gap: 8px; height: 100%;
+  padding: 22px 24px; border-radius: var(--radius); background: var(--card);
+  text-decoration: none; font-size: 1.1rem; font-weight: 700; box-shadow: 0 6px 0 var(--soft-shadow);
+}
+.movers-week strong { font-size: 1.6rem; }
+.movers-stars { font-size: 1.4rem; margin-top: auto; }
+
+.movers-main { justify-content: flex-start; }
+.movers-footer { justify-content: center; }
+.step-tab { font-family: inherit; font-size: 1rem; color: inherit; border: none; cursor: pointer; }
+.movers-split { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; width: 100%; max-width: 1400px; align-items: start; }
+.movers-panel, .movers-talk { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.movers-pictures { position: sticky; top: 12px; }
+.movers-pictures.is-story { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; justify-content: center; }
+.movers-picture { position: relative; width: fit-content; margin: 0 auto; transition: opacity .3s; }
+.movers-picture img { display: block; max-width: 100%; max-height: calc(100dvh - 200px); border-radius: 18px; background: var(--card); }
+.is-story .movers-picture img { max-height: calc(50dvh - 106px); }
+.movers-picture.is-dim { opacity: .35; }
+.panel-number {
+  position: absolute; top: 8px; left: 8px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800;
+}
+.movers-card {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 8px 0 var(--soft-shadow);
+}
+.movers-icon { font-size: 4rem; line-height: 1; }
+.movers-ask { font-size: 1.8rem; font-weight: 800; }
+.movers-card .talk-frame, .movers-card .talk-sentence { font-size: 1.5rem; }
+.movers-panel .blank { min-width: 70px; }
+.movers-panel .step-heading { font-size: 1.6rem; }
+.movers-panel .frame-list { font-size: 1.15rem; }
+.movers-model { width: 100%; background: var(--parent-bg); border-radius: 18px; padding: 6px 18px; font-size: 1.05rem; line-height: 1.5; }
+.movers-model summary { min-height: 44px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+.movers-model p { margin-bottom: 10px; }
+
+@media (orientation: portrait), (max-width: 800px) {
+  .movers-split { grid-template-columns: 1fr; }
+  .movers-pictures { position: static; }
+  .movers-picture img { max-height: 44dvh; }
+  .is-story .movers-picture img { max-height: 23dvh; }
+}

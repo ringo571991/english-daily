@@ -25,7 +25,7 @@ export function renderMyTurn(container, topic) {
   const stopBtn = h('button', { class: 'btn btn-soft btn-big', onclick: stop, hidden: true }, '⏹ Stop');
 
   container.replaceChildren(
-    h('h2', { class: 'step-heading' }, 'Your turn! Tell me about you.'),
+    h('h2', { class: 'step-heading' }, topic.heading || 'Your turn! Tell me about you.'),
     h('ol', { class: 'frame-list' }, topic.myTurn.map((line) => h('li', {}, frameWithBlanks(line)))),
     h('div', { class: 'button-row' }, timerEl, startBtn, stopBtn),
     canRecord ? h('label', { class: 'record-toggle', for: 'record-toggle' },
@@ -110,9 +110,11 @@ export function renderMyTurn(container, topic) {
     }
   }
 
-  return () => {
+  const cleanup = () => {
     disposed = true;
     stop();
     if (audioUrl) URL.revokeObjectURL(audioUrl);
   };
+  cleanup.stop = stop; // ends the recording but keeps the playback on screen
+  return cleanup;
 }

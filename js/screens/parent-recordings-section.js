@@ -5,6 +5,14 @@ import { listRecordings, deleteRecording } from '../recording-storage.js';
 
 const TITLE = '🎧 Bản ghi âm của bé';
 
+// Daily lessons are saved under a topic number, Movers parts under 'movers-<week>-<part>'.
+function clipTitle(source) {
+  const movers = String(source).match(/^movers-(\d+)-(\d+)$/);
+  if (movers) return `🎓 Movers · Tuần ${movers[1]} · Part ${movers[2]}`;
+  const topic = getTopic(source);
+  return topic ? `${topic.icon} ${topic.title}` : `Topic ${source}`;
+}
+
 // Fills the section and returns a cleanup that frees the audio object URLs.
 export function mountRecordingsSection(section) {
   const objectUrls = [];
@@ -26,7 +34,7 @@ export function mountRecordingsSection(section) {
         h('h2', {}, TITLE),
         clips.length
           ? h('ul', { class: 'clip-list' }, clips.map(renderClip))
-          : h('p', {}, 'Chưa có bản ghi nào. Bé ghi âm ở bước "My Turn".'));
+          : h('p', {}, 'Chưa có bản ghi nào. Bé ghi âm ở bước "My Turn" hoặc trong phòng Movers.'));
     } catch (err) {
       console.warn(err);
       section.replaceChildren(h('h2', {}, TITLE), h('p', {}, 'Không đọc được bản ghi âm trên thiết bị này.'));
@@ -36,10 +44,9 @@ export function mountRecordingsSection(section) {
   function renderClip(clip) {
     const url = URL.createObjectURL(clip.blob);
     objectUrls.push(url);
-    const topic = getTopic(clip.topic);
     return h('li', { class: 'clip-row' },
       h('div', { class: 'clip-meta' },
-        h('strong', {}, topic ? `${topic.icon} ${topic.title}` : `Topic ${clip.topic}`),
+        h('strong', {}, clipTitle(clip.topic)),
         h('span', {}, new Date(clip.createdAt).toLocaleString('vi-VN'))),
       h('audio', { controls: true, preload: 'metadata', src: url }),
       h('button', { class: 'btn btn-soft btn-small', onclick: () => remove(clip.id) }, '🗑️ Xoá'));
