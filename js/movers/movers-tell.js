@@ -2,7 +2,7 @@
 // optional recording (same timer and recorder as the My Turn step of a daily lesson).
 import { h, doneBanner } from '../dom-helpers.js';
 import { renderMyTurn } from '../steps/my-turn-step.js';
-import { completeMoversPart } from '../progress-storage.js';
+import { completePrivateLesson } from '../progress-storage.js';
 import { moversPictures } from './movers-pictures.js';
 
 const HEADINGS = {
@@ -19,7 +19,7 @@ export function renderMoversTell(stage, part, { week, part: partNumber }) {
 
   function complete() {
     myTurn.stop();
-    const { streakSticker } = completeMoversPart(week, partNumber);
+    const { streakSticker } = completePrivateLesson('movers', `${week}-${partNumber}`);
     finish.replaceChildren(doneBanner(streakSticker ? 'Great talking! 7 days in a row: 🏆 sticker!' : 'Great talking!'),
       h('a', { class: 'btn', href: '#/movers' }, '← Các tuần'));
   }

@@ -19,20 +19,27 @@ export async function deriveKey(password, salt, rounds) {
 }
 
 // `label` ties the bytes to one file name, so locked files cannot be swapped around.
-export async function lockJson(key, label, value) {
+export async function lockBytes(key, label, bytes) {
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
   const params = { name: 'AES-GCM', iv, additionalData: encoder.encode(label) };
-  const sealed = new Uint8Array(await crypto.subtle.encrypt(params, key, encoder.encode(JSON.stringify(value))));
+  const sealed = new Uint8Array(await crypto.subtle.encrypt(params, key, bytes));
   const out = new Uint8Array(IV_BYTES + sealed.length);
   out.set(iv);
   out.set(sealed, IV_BYTES);
   return out;
 }
 
-export async function unlockJson(key, label, bytes) {
+export async function unlockBytes(key, label, bytes) {
   const params = { name: 'AES-GCM', iv: bytes.subarray(0, IV_BYTES), additionalData: encoder.encode(label) };
-  const plain = await crypto.subtle.decrypt(params, key, bytes.subarray(IV_BYTES));
-  return JSON.parse(new TextDecoder().decode(plain));
+  return new Uint8Array(await crypto.subtle.decrypt(params, key, bytes.subarray(IV_BYTES)));
+}
+
+export function lockJson(key, label, value) {
+  return lockBytes(key, label, encoder.encode(JSON.stringify(value)));
+}
+
+export async function unlockJson(key, label, bytes) {
+  return JSON.parse(new TextDecoder().decode(await unlockBytes(key, label, bytes)));
 }
 
 export function toBase64(bytes) {

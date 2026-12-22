@@ -3,12 +3,16 @@ import { h } from '../dom-helpers.js';
 import { getTopic } from '../topics/topics-content-index.js';
 import { listRecordings, deleteRecording } from '../recording-storage.js';
 
+const CLIPS_SHOWN = 30; // every clip on screen costs an audio player
 const TITLE = '🎧 Bản ghi âm của bé';
 
-// Daily lessons are saved under a topic number, Movers parts under 'movers-<week>-<part>'.
+// Daily lessons are saved under a topic number, Movers parts under 'movers-<week>-<part>',
+// daily stories under 'story-<month>-<day>'.
 function clipTitle(source) {
   const movers = String(source).match(/^movers-(\d+)-(\d+)$/);
   if (movers) return `🎓 Movers · Tuần ${movers[1]} · Part ${movers[2]}`;
+  const story = String(source).match(/^story-(\d+)-(\d+)$/);
+  if (story) return `📖 Truyện ngày ${story[2]}/${story[1]}`;
   const topic = getTopic(source);
   return topic ? `${topic.icon} ${topic.title}` : `Topic ${source}`;
 }
@@ -33,8 +37,11 @@ export function mountRecordingsSection(section) {
       section.replaceChildren(
         h('h2', {}, TITLE),
         clips.length
-          ? h('ul', { class: 'clip-list' }, clips.map(renderClip))
-          : h('p', {}, 'Chưa có bản ghi nào. Bé ghi âm ở bước "My Turn" hoặc trong phòng Movers.'));
+          ? h('ul', { class: 'clip-list' }, clips.slice(0, CLIPS_SHOWN).map(renderClip))
+          : h('p', {}, 'Chưa có bản ghi nào. Bé ghi âm ở bước "My Turn" hoặc trong phòng Movers và phòng Truyện.'),
+        clips.length > CLIPS_SHOWN
+          ? h('p', { class: 'field-note' }, `Đang hiện ${CLIPS_SHOWN} bản mới nhất trong ${clips.length} bản. Xoá bớt để thấy bản cũ hơn.`)
+          : '');
     } catch (err) {
       console.warn(err);
       section.replaceChildren(h('h2', {}, TITLE), h('p', {}, 'Không đọc được bản ghi âm trên thiết bị này.'));
@@ -48,7 +55,7 @@ export function mountRecordingsSection(section) {
       h('div', { class: 'clip-meta' },
         h('strong', {}, clipTitle(clip.topic)),
         h('span', {}, new Date(clip.createdAt).toLocaleString('vi-VN'))),
-      h('audio', { controls: true, preload: 'metadata', src: url }),
+      h('audio', { controls: true, preload: 'none', src: url }),
       h('button', { class: 'btn btn-soft btn-small', onclick: () => remove(clip.id) }, '🗑️ Xoá'));
   }
 

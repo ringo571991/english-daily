@@ -12,6 +12,7 @@ function defaults() {
     stickers: [],    // [{ id, emoji, x, y }]  x/y are % on the sticker page, null = not placed yet
     studyDays: [],   // ['2026-12-21', ...]
     movers: {},      // { '<week>-<part>': times finished }
+    stories: {},     // { '<month>-<day>': times finished }
   };
 }
 
@@ -83,10 +84,10 @@ function markStudyDay(progress, today) {
   return true;
 }
 
-export function completeMoversPart(week, part) {
+// `room` is 'movers' (id '<week>-<part>') or 'stories' (id '<month>-<day>').
+export function completePrivateLesson(room, id) {
   const progress = loadProgress();
-  const id = `${week}-${part}`;
-  progress.movers[id] = (progress.movers[id] || 0) + 1;
+  progress[room][id] = (progress[room][id] || 0) + 1;
   const streakSticker = markStudyDay(progress, todayKey());
   saveProgress(progress);
   return { streakSticker };

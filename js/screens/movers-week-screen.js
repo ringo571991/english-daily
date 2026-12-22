@@ -1,6 +1,6 @@
 // One Movers week: three exam parts, each with "answer questions" and "talk by yourself".
 import { h, navigate } from '../dom-helpers.js';
-import { openWithSavedKey, loadPrivateLesson } from '../private-lessons.js';
+import { openWithSavedKey, loadPrivateLesson, loadErrorText } from '../private-lessons.js';
 import { renderMoversQuestions } from '../movers/movers-questions.js';
 import { renderMoversTell } from '../movers/movers-tell.js';
 
@@ -29,7 +29,7 @@ export function renderMoversWeek(app, weekText, partText = '1') {
       console.warn(err);
       if (disposed) return;
       page.replaceChildren(h('div', { class: 'error-view' },
-        h('p', {}, 'Chưa tải được bài này. Kiểm tra mạng rồi thử lại nhé.'),
+        h('p', {}, loadErrorText(err)),
         h('button', { class: 'btn', onclick: load }, '🔁 Thử lại'),
         h('a', { class: 'btn btn-soft', href: '#/movers' }, '← Các tuần')));
     }

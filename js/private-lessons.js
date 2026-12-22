@@ -1,6 +1,6 @@
 // Opens the password-locked lessons in private/. The password itself is never stored: only a
 // non-extractable key is kept in IndexedDB, so this iPad asks for the password once.
-import { deriveKey, unlockJson, fromBase64 } from './vault-crypto.js';
+import { deriveKey, unlockBytes, unlockJson, fromBase64 } from './vault-crypto.js';
 
 const VAULT_URL = 'private/vault.json';
 const DB_NAME = 'efdl-vault';
@@ -68,6 +68,38 @@ export async function loadPrivateLesson(name) {
   const response = await fetch(`private/${name}.bin`, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`${name} ${response.status}`);
   return unlockJson(session.key, name, new Uint8Array(await response.arrayBuffer()));
+}
+
+// The twelve months of daily stories, or null when none were uploaded.
+export async function loadStoryIndex() {
+  const response = await fetch('private/stories.bin', { cache: 'no-cache' });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`stories ${response.status}`);
+  return unlockJson(session.key, 'stories', new Uint8Array(await response.arrayBuffer()));
+}
+
+// A month file is about 18 MB, so only the bytes of this one story are downloaded.
+export async function loadStory(month, story) {
+  const { offset, length } = story;
+  const response = await fetch(`private/${month.name}.bin`, {
+    headers: { Range: `bytes=${offset}-${offset + length - 1}` },
+    cache: 'no-store', // Safari can mix up cached pieces of the same file
+  });
+  if (!response.ok) throw new Error(`${month.name} ${response.status}`);
+  let bytes = new Uint8Array(await response.arrayBuffer());
+  if (response.status === 200) bytes = bytes.subarray(offset, offset + length); // server sent the whole file
+  const plain = await unlockBytes(session.key, `${month.name}/${story.day}`, bytes);
+
+  let position = 0;
+  const cut = (size, type) => new Blob([plain.subarray(position, position += size)], { type });
+  return { pages: story.pages.map((size) => cut(size, 'image/jpeg')), audio: cut(story.audio, 'audio/mpeg') };
+}
+
+// A file that does not open with the right key means the site holds a mix of old and new files.
+export function loadErrorText(err) {
+  return err?.name === 'OperationError'
+    ? 'File trên trang không khớp nhau. Bố mẹ tải lại cả thư mục private lên GitHub nhé.'
+    : 'Chưa tải được bài. Kiểm tra mạng rồi thử lại nhé.';
 }
 
 export async function lockAgain() {
