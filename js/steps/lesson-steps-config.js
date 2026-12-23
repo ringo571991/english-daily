@@ -9,7 +9,7 @@ import { renderMyTurn } from './my-turn-step.js';
 export const LESSON_STEPS = [
   {
     key: 'look', icon: '👀', name: 'Look & Say', render: renderLookAndSay,
-    tip: 'Cho bé nhìn tranh và nói từ trước khi lật thẻ. Mặt sau có chữ và phiên âm. Bé nói đúng thì bấm "✓ Đúng rồi". Bé chưa nói được thì đọc mẫu cho bé nhắc lại, rồi bấm "Lần sau" để từ đó quay lại cuối lượt.',
+    tip: 'Cho bé nhìn tranh và nói từ trước khi lật thẻ. Lật thẻ thì máy đọc từ đó, mặt sau có chữ và phiên âm. Bé nói đúng thì bấm "✓ Đúng rồi". Bé chưa nói được thì đọc mẫu cho bé nhắc lại, rồi bấm "Lần sau" để từ đó quay lại cuối lượt.',
   },
   {
     key: 'sentence', icon: '🧩', name: 'Make a Sentence', render: renderMakeASentence,

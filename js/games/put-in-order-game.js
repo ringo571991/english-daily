@@ -2,6 +2,7 @@
 // (getting dressed, washing hands, packing a school bag…). Long procedures get smaller tiles.
 import { h, shuffle, shakeElement, doneBanner } from '../dom-helpers.js';
 import { playCorrect } from '../sound-effects.js';
+import { readAloud, stopSpeaking } from '../speak-word.js';
 
 const LONG_PROCEDURE = 6;
 
@@ -26,6 +27,7 @@ export function renderPutInOrder(container, procedure) {
       tilesRow);
 
     function pick(step, tile) {
+      readAloud(step.text); // right or wrong, so the child hears every step they tap
       if (step.index !== next) {
         shakeElement(tile);
         return;
@@ -47,4 +49,5 @@ export function renderPutInOrder(container, procedure) {
   }
 
   start();
+  return stopSpeaking;
 }

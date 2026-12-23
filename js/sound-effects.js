@@ -10,6 +10,8 @@ const SOUNDS = {
   cheer: [[523, 0, 0.18, 0.2], [659, 0.12, 0.18, 0.2], [784, 0.24, 0.18, 0.2], [1047, 0.36, 0.55, 0.24]],
 };
 
+const LONGEST_WAIT_MS = 6000;
+
 let context = null;
 
 function play(name) {
@@ -40,7 +42,16 @@ function playNote(frequency, delay, length, volume) {
 
 export const playCorrect = () => play('correct');
 export const playTryAgain = () => play('tryAgain');
-export const playCheer = () => play('cheer');
+
+// The fanfare waits for the word being read aloud, so the child hears both clearly.
+export function playCheer(waited = 0) {
+  const voice = window.speechSynthesis;
+  if ((voice?.speaking || voice?.pending) && waited < LONGEST_WAIT_MS) {
+    setTimeout(() => playCheer(waited + 150), 150);
+  } else {
+    play('cheer');
+  }
+}
 
 // pointerup, not pointerdown: scrolling stays silent and Safari allows sound at this moment.
 export function startTapSounds() {

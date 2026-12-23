@@ -53,12 +53,12 @@ function renderSettingsCard(progress) {
     onchange: () => updateSettings({ childName: nameInput.value.trim() }),
   });
   const ttsSupported = 'speechSynthesis' in window;
-  const ttsToggle = h('input', {
+  const readToggle = h('input', {
     type: 'checkbox',
-    id: 'tts-toggle',
-    checked: progress.settings.ttsEnabled,
+    id: 'read-toggle',
+    checked: progress.settings.readAloud,
     disabled: !ttsSupported,
-    onchange: () => updateSettings({ ttsEnabled: ttsToggle.checked }),
+    onchange: () => updateSettings({ readAloud: readToggle.checked }),
   });
 
   const soundToggle = h('input', {
@@ -73,10 +73,10 @@ function renderSettingsCard(progress) {
     h('label', { class: 'field' }, h('span', {}, 'Tên bé'), nameInput),
     h('label', { class: 'field-check', for: 'sound-toggle' }, soundToggle,
       ' Hiệu ứng âm thanh khi chạm và khi bé nói đúng'),
-    h('label', { class: 'field-check', for: 'tts-toggle' }, ttsToggle,
-      ' Hiện nút 🔊 đọc từ ở bước Look & Say (giọng đọc của máy)'),
+    h('label', { class: 'field-check', for: 'read-toggle' }, readToggle,
+      ' Tự động đọc từ ở Look & Say, trò Match và trò xếp bước (giọng đọc của máy)'),
     h('p', { class: 'field-note' }, ttsSupported
-      ? 'Mặc định tắt. Riêng bước Ask & Answer luôn có nút 🔊 Nghe câu hỏi, chỉ đọc khi bấm.'
+      ? 'Bước Ask & Answer không tự đọc, chỉ đọc khi bấm 🔊 Nghe câu hỏi.'
       : 'Trình duyệt này không có giọng đọc.'),
     h('p', { class: 'field-note' },
       '💾 Nên mở trang từ biểu tượng trên Màn hình chính (Safari → Chia sẻ → Thêm vào MH chính). '

@@ -1,5 +1,7 @@
-// Reads a word or a question aloud with the device's built-in voice, only when 🔊 is tapped.
+// Reads words, steps and questions aloud with the device's built-in voice: when 🔊 is tapped,
+// and on its own in Look & Say and the games unless a parent turns that off.
 import { h } from './dom-helpers.js';
+import { loadProgress } from './progress-storage.js';
 
 const SPEED = 0.8;
 const NATURAL_VOICE = /natural|premium|enhanced|siri|google/i;
@@ -16,7 +18,7 @@ function pickVoice() {
 }
 
 function speak(text) {
-  synth.cancel();
+  stopSpeaking();
   current = new SpeechSynthesisUtterance(text);
   const voice = pickVoice();
   if (voice) current.voice = voice;
@@ -25,8 +27,16 @@ function speak(text) {
   synth.speak(current);
 }
 
+// Only cancels when something is playing: on some browsers a needless cancel swallows the next word.
 export function stopSpeaking() {
-  synth?.cancel();
+  if (synth?.speaking || synth?.pending) synth.cancel();
+}
+
+export const readsAloud = () => Boolean(synth) && loadProgress().settings.readAloud;
+
+// Call it straight from a tap: Safari only lets a page start speaking at that moment.
+export function readAloud(text) {
+  if (readsAloud()) speak(text);
 }
 
 // Returns a 🔊 button, or null when the browser has no voice.

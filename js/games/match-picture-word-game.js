@@ -1,6 +1,7 @@
 // Game · Match: tap a picture, then its word (or the other way round). 4 pairs per round.
 import { h, shuffle, shakeElement, doneBanner } from '../dom-helpers.js';
 import { playCorrect } from '../sound-effects.js';
+import { readAloud, stopSpeaking } from '../speak-word.js';
 
 const PAIRS_PER_ROUND = 4;
 
@@ -32,6 +33,7 @@ export function renderMatch(container, topic) {
         return;
       }
       if (picked.word === word) {
+        readAloud(word.text);
         [picked.tile, tile].forEach((t) => {
           t.classList.remove('is-picked');
           t.classList.add('is-matched');
@@ -53,4 +55,5 @@ export function renderMatch(container, topic) {
   }
 
   start();
+  return stopSpeaking;
 }
