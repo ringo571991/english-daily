@@ -20,7 +20,7 @@ async function loadUnit(number) {
 
 export function renderUnit(app, unitText, stepText = '1') {
   const number = Number(unitText);
-  const stepIndex = Math.min(Math.max(Number(stepText) - 1, 0), UNIT_STEPS.length - 1);
+  const stepIndex = Math.min(Math.max((Number(stepText) || 1) - 1, 0), UNIT_STEPS.length - 1);
   const step = UNIT_STEPS[stepIndex];
   const stepHref = (index) => `#/units/${number}/${index + 1}`;
   let disposed = false;
@@ -60,7 +60,7 @@ export function renderUnit(app, unitText, stepText = '1') {
       class: 'parent-strip', open: parentStripOpen, ontoggle: () => { parentStripOpen = strip.open; },
     },
     h('summary', {}, '👨‍👩‍👧 Gợi ý cho bố mẹ'),
-    h('p', {}, step.tip),
+    h('p', {}, step.key === 'listen' && !unit.listen.audio ? step.readAloudTip : step.tip),
     unit.tips[step.key] ? h('p', { class: 'topic-tip' }, `📌 ${unit.tips[step.key]}`) : null);
 
     page.replaceChildren(

@@ -1,15 +1,9 @@
 // Runs a list of questions one by one. Two kinds: choose the right words, or spell the word
 // with letter tiles (`spell`). The child keeps trying until it is right; only questions done
 // without mistakes count towards the score.
-import { h, frameWithBlanks, shuffle } from '../dom-helpers.js';
-import { playCorrect } from '../sound-effects.js';
-import { readAloud, stopSpeaking } from '../speak-word.js';
-import { chooseAnswer } from './choose-answer.js';
-import { spellAnswer } from './spell-answer.js';
-
-export function fullAnswer({ ask, answer }) {
-  return ask.includes('___') ? ask.replace('___', answer) : answer;
-}
+import { h, shuffle } from '../dom-helpers.js';
+import { stopSpeaking } from '../speak-word.js';
+import { questionBody } from './question-body.js';
 
 // onSolved runs at each right answer, before its sound. onDone receives { right, total, missed: [question, ...] }.
 export function renderQuestions(container, { questions, pictures = {}, mixed = false, onSolved, onDone }) {
@@ -20,19 +14,11 @@ export function renderQuestions(container, { questions, pictures = {}, mixed = f
   function draw() {
     const question = list[position];
     const isLast = position === list.length - 1;
-    const sentence = h('p', { class: 'unit-ask' }, frameWithBlanks(question.ask));
     const next = h('div', { class: 'button-row unit-next' });
 
     const solved = (mistakes) => {
       if (mistakes) missed.push(question);
-      const text = fullAnswer(question);
-      if (question.ask.includes('___')) {
-        const [before, after] = question.ask.split('___');
-        sentence.replaceChildren(before, h('strong', { class: 'unit-filled' }, question.answer), after);
-      }
       onSolved?.();
-      playCorrect();
-      readAloud(text.replaceAll('–', ''));
       next.replaceChildren(h('button', { class: 'btn btn-good', onclick: () => { position += 1; advance(); } },
         isLast ? '✓ Finish' : 'Next →'));
       next.scrollIntoView({ block: 'nearest' });
@@ -41,8 +27,7 @@ export function renderQuestions(container, { questions, pictures = {}, mixed = f
     container.replaceChildren(h('div', { class: 'movers-card unit-question' },
       h('p', { class: 'step-counter' }, `${position + 1} / ${list.length}`),
       question.picture ? h('img', { class: 'unit-picture', src: pictures[question.picture], alt: '', draggable: 'false' }) : null,
-      sentence,
-      question.spell ? spellAnswer(question.answer, solved) : chooseAnswer(question, solved),
+      questionBody(question, solved),
       next));
   }
 

@@ -1,0 +1,36 @@
+/* Grammar lesson slides: rules, formula blocks, spelling of -ing. */
+.lesson-slide, .lesson-check { max-width: 900px; gap: 14px; }
+.lesson-slide .unit-picture { height: 150px; }
+.lesson-say { font-size: 1.35rem; font-weight: 600; line-height: 1.5; max-width: 720px; }
+.lesson-note { width: 100%; padding: 12px 18px; border-radius: 18px; background: #fff3c4; font-size: 1.15rem; font-weight: 600; line-height: 1.5; text-align: left; }
+
+.lesson-table { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.lesson-rule {
+  display: grid; grid-template-columns: 1fr 150px 1.7fr; align-items: center; gap: 14px; padding: 8px 16px;
+  border-radius: 18px; background: var(--bg); font-size: 1.3rem; font-weight: 700; text-align: left;
+}
+.lesson-exception { grid-template-columns: 44px 1fr 1.5fr; }
+.lesson-why { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.lesson-key { padding: 6px 4px; border-radius: 14px; background: var(--primary); color: var(--ink); text-align: center; }
+.lesson-example { display: flex; align-items: center; gap: 10px; }
+.lesson-week { display: flex; justify-content: center; gap: 4px; }
+.lesson-week i { width: 17px; height: 26px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .12); }
+.lesson-week i.is-on { background: #ffb703; }
+
+.lesson-formula { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.lesson-block { padding: 10px 22px; border-radius: 18px; background: #e3f5f2; display: flex; flex-direction: column; align-items: center; }
+.lesson-block:nth-of-type(2) { background: #ffe1cb; }
+.lesson-block:nth-of-type(3) { background: #eadcfb; }
+.lesson-block b { font-size: 1.8rem; }
+.lesson-block small { font-size: 1rem; font-weight: 600; }
+.lesson-plus { font-size: 1.8rem; font-weight: 800; }
+.lesson-pairs { width: 100%; }
+.lesson-pairs p { display: grid; grid-template-columns: 40px minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; font-size: 1.3rem; line-height: 1.8; text-align: left; }
+
+.lesson-spelling { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px; width: 100%; }
+.lesson-spelling p { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px; border-radius: 18px; background: var(--bg); font-size: 1.7rem; font-weight: 700; }
+.lesson-spelling s { color: #c0392b; opacity: .6; }
+.lesson-doubled { color: #7b2cbf; }
+.lesson-check { padding-block: 16px; }
+
+@media (max-width: 700px) { .lesson-rule:not(.lesson-exception) { grid-template-columns: 1fr; } }

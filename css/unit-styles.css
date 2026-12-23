@@ -58,6 +58,8 @@
 .spot-picture > img { display: block; max-width: 100%; max-height: calc(100dvh - 250px); border-radius: 18px; }
 .unit-listen .spot-picture, .unit-reading { align-self: start; }
 .spot { position: absolute; padding: 0; border: none; border-radius: 14px; background: transparent; cursor: pointer; }
+/* Small things (a fish, a beard) still get a finger-sized place to tap. */
+.spot::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 .spot:active { background: rgb(255 255 255 / .35); }
 .spot-mark { position: absolute; pointer-events: none; }
 .spot-mark b {

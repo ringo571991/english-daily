@@ -3,6 +3,7 @@ import { h } from '../dom-helpers.js';
 
 const BACK_SECONDS = 5;
 const SLOW_RATE = 0.8;
+const LEAD_IN_SECONDS = 0.2; // so the first sound of a question is never cut
 
 // `cues` are the seconds where question 1, 2, 3 … start. Returns { node, pause, stop }.
 export function audioPlayer(src, { cues = [], extra = null } = {}) {
@@ -23,7 +24,7 @@ export function audioPlayer(src, { cues = [], extra = null } = {}) {
 
   // Safari ignores a jump while it does not know the length yet, as on the very first tap.
   function playFrom(second) {
-    const jump = () => { audio.currentTime = second; };
+    const jump = () => { audio.currentTime = Math.max(0, second - LEAD_IN_SECONDS); };
     if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) jump();
     else audio.addEventListener('loadedmetadata', jump, { once: true });
     play();

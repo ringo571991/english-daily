@@ -2,7 +2,8 @@
 // questions were right the first time; missed questions can be practised again.
 import { h, doneBanner } from '../dom-helpers.js';
 import { completeUnit } from '../progress-storage.js';
-import { renderQuestions, fullAnswer } from './unit-questions.js';
+import { fullAnswer } from './question-body.js';
+import { renderQuestions } from './unit-questions.js';
 
 const THREE_STARS = 0.9;
 const TWO_STARS = 0.6;

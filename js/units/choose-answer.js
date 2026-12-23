@@ -1,9 +1,10 @@
-// Answer buttons in random order. A wrong button shakes and switches off.
+// Answer buttons in random order, but A, B, C (letters printed under pictures) stay in order. A wrong button shakes and switches off.
 import { h, shuffle, shakeElement } from '../dom-helpers.js';
 
 export function chooseAnswer({ options, answer }, onSolved) {
   let mistakes = 0;
-  const buttons = shuffle(options).map((option) => h('button', {
+  const isLetters = options.every((option) => option.length === 1);
+  const buttons = (isLetters ? options : shuffle(options)).map((option) => h('button', {
     class: 'unit-option', onclick: (event) => choose(event.currentTarget, option),
   }, option));
 
