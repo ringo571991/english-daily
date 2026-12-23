@@ -5,8 +5,10 @@ import { recordMissedWord } from '../progress-storage.js';
 import { playCorrect } from '../sound-effects.js';
 import { readAloud, readsAloud, speakButton, stopSpeaking } from '../speak-word.js';
 import { phoneticOf } from '../word-phonetics.js';
+import { wordPicture } from '../components/word-picture.js';
 
-export function renderLookAndSay(container, topic) {
+// Movers units pass onAllDone, and `room` so missed words are kept apart from the daily topics.
+export function renderLookAndSay(container, topic, { room, onAllDone } = {}) {
   const total = topic.words.length;
   let queue = [];
   let done = 0;
@@ -22,15 +24,16 @@ export function renderLookAndSay(container, topic) {
   function draw() {
     if (!queue.length) {
       container.replaceChildren(doneBanner('Great! You know all the words!', reset, '🔁 Học lại'));
+      onAllDone?.();
       return;
     }
     const word = topic.words[queue[0]];
-    const phonetic = phoneticOf(word.text);
+    const phonetic = word.phonetic || phoneticOf(word.text);
     const card = h('button', {
       class: `word-card ${flipped ? 'is-flipped' : ''}`,
       onclick: flip,
     },
-    h('span', { class: 'card-emoji' }, word.emoji),
+    h('span', { class: 'card-emoji' }, wordPicture(word)),
     flipped
       ? [h('span', { class: 'card-word' }, word.text),
         phonetic ? h('span', { class: 'card-phonetic' }, phonetic) : null]
@@ -62,7 +65,7 @@ export function renderLookAndSay(container, topic) {
   }
 
   function later() {
-    recordMissedWord(topic.number, topic.words[queue[0]].text);
+    recordMissedWord(topic.number, topic.words[queue[0]].text, room);
     queue.push(queue.shift());
     flipped = false;
     draw();

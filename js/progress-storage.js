@@ -13,6 +13,7 @@ function defaults() {
     studyDays: [],   // ['2026-12-21', ...]
     movers: {},      // { '<week>-<part>': times finished }
     stories: {},     // { '<month>-<day>': times finished }
+    units: {},       // { [unit]: { steps: ['words', ...], stars, score, completions, lastDone, missedWords } }
   };
 }
 
@@ -51,12 +52,13 @@ export function updateSettings(patch) {
   saveProgress(progress);
 }
 
-export function recordMissedWord(topicNumber, word) {
+// `room` is 'topics' or 'units'.
+export function recordMissedWord(topicNumber, word, room = 'topics') {
   const progress = loadProgress();
-  const topic = progress.topics[topicNumber] || {};
+  const topic = progress[room][topicNumber] || {};
   const missed = topic.missedWords || {};
   missed[word] = (missed[word] || 0) + 1;
-  progress.topics[topicNumber] = { ...topic, missedWords: missed };
+  progress[room][topicNumber] = { ...topic, missedWords: missed };
   saveProgress(progress);
 }
 
@@ -91,6 +93,34 @@ export function completePrivateLesson(room, id) {
   const streakSticker = markStudyDay(progress, todayKey());
   saveProgress(progress);
   return { streakSticker };
+}
+
+// Remembers a finished step, so a unit can be spread over several days.
+export function markUnitStep(unit, step) {
+  const progress = loadProgress();
+  const record = progress.units[unit] || {};
+  if (record.steps?.includes(step)) return;
+  progress.units[unit] = { ...record, steps: [...(record.steps || []), step] };
+  saveProgress(progress);
+}
+
+// `score` is text such as '10/12', shown in the Parent Corner.
+export function completeUnit(unit, stars, score, stickerEmoji) {
+  const progress = loadProgress();
+  const today = todayKey();
+  const record = progress.units[unit] || {};
+  progress.units[unit] = {
+    ...record,
+    stars: Math.max(record.stars || 0, stars),
+    score,
+    completions: (record.completions || 0) + 1,
+    lastDone: today,
+  };
+  const stickerId = `unit-${unit}`;
+  const newSticker = !progress.stickers.some((s) => s.id === stickerId);
+  if (newSticker) progress.stickers.push({ id: stickerId, emoji: stickerEmoji, x: null, y: null });
+  const streakSticker = markStudyDay(progress, today);
+  return { newSticker, streakSticker, saved: saveProgress(progress) };
 }
 
 export function completeTopic(topicNumber, stars, stickerEmoji) {

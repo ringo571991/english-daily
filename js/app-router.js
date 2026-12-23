@@ -1,5 +1,5 @@
 // Hash router: #/ · #/lesson/1/2 · #/reward/1 · #/stickers · #/parent · #/movers · #/movers/1/2
-// #/stories · #/stories/12/25
+// #/stories · #/stories/12/25 · #/units · #/units/1/2
 // Hash routes work on GitHub Pages without any server configuration.
 import { h } from './dom-helpers.js';
 import { startTapSounds } from './sound-effects.js';
@@ -13,6 +13,8 @@ import { renderMoversHome } from './screens/movers-home-screen.js';
 import { renderMoversWeek } from './screens/movers-week-screen.js';
 import { renderStoriesHome } from './screens/stories-home-screen.js';
 import { renderStory } from './screens/story-screen.js';
+import { renderUnitsHome } from './screens/units-home-screen.js';
+import { renderUnit } from './screens/unit-screen.js';
 
 const ROUTES = [
   [/^#?\/?$/, renderHome],
@@ -24,6 +26,8 @@ const ROUTES = [
   [/^#\/movers\/(\d+)(?:\/(\d+))?$/, renderMoversWeek],
   [/^#\/stories$/, renderStoriesHome],
   [/^#\/stories\/(\d+)\/(\d+)$/, renderStory],
+  [/^#\/units$/, renderUnitsHome],
+  [/^#\/units\/(\d+)(?:\/(\d+))?$/, renderUnit],
 ];
 
 let cleanupCurrent = null;

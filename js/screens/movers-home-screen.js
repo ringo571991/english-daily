@@ -10,7 +10,7 @@ export function renderMoversHome(app) {
   app.append(
     h('header', { class: 'simple-header' },
       h('a', { class: 'btn btn-soft btn-icon', href: '#/', 'aria-label': 'Về trang chủ' }, '🏠'),
-      h('h1', {}, '🎓 Movers Speaking')),
+      h('h1', {}, '🎤 Movers Speaking')),
     body);
   return mountFamilyLock(body, { showContent: weekList, emptyNote: 'Chưa có bài Movers nào trên trang.' });
 }

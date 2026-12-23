@@ -2,6 +2,7 @@
 import { h, shuffle, shakeElement, doneBanner } from '../dom-helpers.js';
 import { playCorrect } from '../sound-effects.js';
 import { readAloud, stopSpeaking } from '../speak-word.js';
+import { wordPicture } from '../components/word-picture.js';
 
 const PAIRS_PER_ROUND = 4;
 
@@ -15,7 +16,7 @@ export function renderMatch(container, topic) {
       const tile = h('button', { class: `match-tile match-${side}`, onclick: () => choose(tile, word, side) }, label);
       return tile;
     };
-    const pictures = shuffle(words).map((word) => makeTile(word, 'pic', word.emoji));
+    const pictures = shuffle(words).map((word) => makeTile(word, 'pic', wordPicture(word)));
     const labels = shuffle(words).map((word) => makeTile(word, 'word', word.text));
 
     container.replaceChildren(

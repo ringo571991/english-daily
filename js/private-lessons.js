@@ -65,30 +65,33 @@ export async function openWithPassword(password) {
 }
 
 export async function loadPrivateLesson(name) {
-  const response = await fetch(`private/${name}.bin`, { cache: 'no-cache' });
+  const response = await fetchPrivateFile(`${name}.bin`, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`${name} ${response.status}`);
   return unlockJson(session.key, name, new Uint8Array(await response.arrayBuffer()));
 }
 
-// Story files are too heavy to upload twice, so they also work next to index.html,
+// Heavy files should not have to be uploaded twice, so they also work next to index.html,
 // where they land when private/ was not opened on GitHub before uploading.
-async function fetchStoryFile(name, options) {
+async function fetchPrivateFile(name, options) {
   const response = await fetch(`private/${name}`, options);
   return response.status === 404 ? fetch(name, options) : response;
 }
 
-// The twelve months of daily stories, or null when none were uploaded.
-export async function loadStoryIndex() {
-  const response = await fetchStoryFile('stories.bin', { cache: 'no-cache' });
+// The list of a room, or null when that room was never uploaded.
+async function loadRoomIndex(name) {
+  const response = await fetchPrivateFile(`${name}.bin`, { cache: 'no-cache' });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`stories ${response.status}`);
-  return unlockJson(session.key, 'stories', new Uint8Array(await response.arrayBuffer()));
+  if (!response.ok) throw new Error(`${name} ${response.status}`);
+  return unlockJson(session.key, name, new Uint8Array(await response.arrayBuffer()));
 }
+
+export const loadStoryIndex = () => loadRoomIndex('stories'); // the twelve months of daily stories
+export const loadUnitIndex = () => loadRoomIndex('units'); // the 50 Movers units, `name` only on the ready ones
 
 // A month file is about 18 MB, so only the bytes of this one story are downloaded.
 export async function loadStory(month, story) {
   const { offset, length } = story;
-  const response = await fetchStoryFile(`${month.name}.bin`, {
+  const response = await fetchPrivateFile(`${month.name}.bin`, {
     headers: { Range: `bytes=${offset}-${offset + length - 1}` },
     cache: 'no-store', // Safari can mix up cached pieces of the same file
   });

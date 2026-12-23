@@ -18,7 +18,8 @@ export function renderHome(app) {
       h('div', { class: 'home-actions' },
         h('span', { class: 'streak-chip', title: 'Số ngày học liên tiếp' }, `🔥 ${currentStreak(progress)}`),
         h('button', { class: 'btn btn-soft', onclick: () => navigate('#/stories') }, '📖 Stories'),
-        h('button', { class: 'btn btn-soft', onclick: () => navigate('#/movers') }, '🎓 Movers'),
+        h('button', { class: 'btn btn-soft', onclick: () => navigate('#/units') }, '🎓 Movers'),
+        h('button', { class: 'btn btn-soft', onclick: () => navigate('#/movers') }, '🎤 Movers Speaking'),
         h('button', { class: 'btn btn-soft', onclick: () => navigate('#/stickers') }, '📒 Stickers'),
         holdToOpenButton('👨‍👩‍👧 Bố mẹ · giữ 3 giây', () => navigate('#/parent')))),
     STAGES.map((stage) => renderStage(stage, progress, nextTopic))));
