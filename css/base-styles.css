@@ -1,4 +1,4 @@
-/* Shared look: colours, buttons, animations, home road map. Sized for iPad touch. */
+/* Shared look: colours, buttons, animations, topic road map. Sized for iPad touch. */
 :root {
   --bg: #fff7e8;
   --ink: #2b2d42;
@@ -77,13 +77,8 @@ a { color: inherit; }
 }
 .shake { animation: shake .4s; }
 
-/* Home road map */
-.home { max-width: 1200px; margin: 0 auto; padding: 24px 32px calc(48px + env(safe-area-inset-bottom)); }
-.home-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-.home-header h1 { font-size: 2.4rem; }
-.home-sub { color: var(--muted); font-size: 1.1rem; font-weight: 700; }
-.home-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.streak-chip { font-size: 1.4rem; font-weight: 800; background: var(--card); padding: 12px 18px; border-radius: 999px; }
+/* Topic road map (home itself: home-styles.css) */
+.topics-home { max-width: 1200px; margin: 0 auto; padding: 8px 32px calc(48px + env(safe-area-inset-bottom)); }
 
 .hold-button {
   position: relative; overflow: hidden;

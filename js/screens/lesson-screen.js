@@ -29,7 +29,7 @@ export function renderLesson(app, numberText, stepText = '1') {
 
   app.append(h('div', { class: 'lesson' },
     h('header', { class: 'lesson-header' },
-      h('a', { class: 'btn btn-soft btn-icon', href: '#/', 'aria-label': 'Về trang chủ' }, '🏠'),
+      h('a', { class: 'btn btn-soft btn-icon', href: '#/topics', 'aria-label': 'Về danh sách chủ đề' }, '←'),
       h('h1', { class: 'lesson-title' }, `${topic.icon} ${topic.title}`),
       h('span', { class: 'lesson-step-name' }, `${step.icon} ${step.name}`)),
     stage,

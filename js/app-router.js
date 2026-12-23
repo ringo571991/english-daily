@@ -1,10 +1,11 @@
-// Hash router: #/ · #/lesson/1/2 · #/reward/1 · #/stickers · #/parent · #/movers · #/movers/1/2
+// Hash router: #/ · #/topics · #/lesson/1/2 · #/reward/1 · #/stickers · #/parent · #/movers · #/movers/1/2
 // #/stories · #/stories/12/25 · #/units · #/units/1/2
 // Hash routes work on GitHub Pages without any server configuration.
 import { h } from './dom-helpers.js';
 import { startTapSounds } from './sound-effects.js';
 import { requestPersistentStorage } from './progress-storage.js';
-import { renderHome } from './screens/home-map-screen.js';
+import { renderHome } from './screens/home-screen.js';
+import { renderTopicsHome } from './screens/topics-home-screen.js';
 import { renderLesson } from './screens/lesson-screen.js';
 import { renderReward } from './screens/reward-screen.js';
 import { renderStickerBook } from './screens/sticker-book-screen.js';
@@ -18,6 +19,7 @@ import { renderUnit } from './screens/unit-screen.js';
 
 const ROUTES = [
   [/^#?\/?$/, renderHome],
+  [/^#\/topics$/, renderTopicsHome],
   [/^#\/lesson\/(\d+)(?:\/(\d+))?$/, renderLesson],
   [/^#\/reward\/(\d+)$/, renderReward],
   [/^#\/stickers$/, renderStickerBook],
