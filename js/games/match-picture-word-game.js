@@ -1,5 +1,6 @@
 // Game · Match: tap a picture, then its word (or the other way round). 4 pairs per round.
 import { h, shuffle, shakeElement, doneBanner } from '../dom-helpers.js';
+import { playCorrect } from '../sound-effects.js';
 
 const PAIRS_PER_ROUND = 4;
 
@@ -39,6 +40,8 @@ export function renderMatch(container, topic) {
         matched += 1;
         if (matched === words.length) {
           container.append(doneBanner('All matched! Say each word again.', start, '🔁 Chơi lại'));
+        } else {
+          playCorrect();
         }
       } else {
         shakeElement(tile);

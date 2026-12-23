@@ -61,13 +61,22 @@ function renderSettingsCard(progress) {
     onchange: () => updateSettings({ ttsEnabled: ttsToggle.checked }),
   });
 
+  const soundToggle = h('input', {
+    type: 'checkbox',
+    id: 'sound-toggle',
+    checked: progress.settings.soundEffects,
+    onchange: () => updateSettings({ soundEffects: soundToggle.checked }),
+  });
+
   return h('section', { class: 'parent-card' },
     h('h2', {}, '⚙️ Cài đặt'),
     h('label', { class: 'field' }, h('span', {}, 'Tên bé'), nameInput),
+    h('label', { class: 'field-check', for: 'sound-toggle' }, soundToggle,
+      ' Hiệu ứng âm thanh khi chạm và khi bé nói đúng'),
     h('label', { class: 'field-check', for: 'tts-toggle' }, ttsToggle,
-      ' Hiện nút 🔊 để tra cách đọc từ (giọng đọc của máy)'),
+      ' Hiện nút 🔊 đọc từ ở bước Look & Say (giọng đọc của máy)'),
     h('p', { class: 'field-note' }, ttsSupported
-      ? 'Mặc định tắt. Nút chỉ hiện ở bước Look & Say, để bố mẹ tra khi chưa chắc cách đọc.'
+      ? 'Mặc định tắt. Riêng bước Ask & Answer luôn có nút 🔊 Nghe câu hỏi, chỉ đọc khi bấm.'
       : 'Trình duyệt này không có giọng đọc.'),
     h('p', { class: 'field-note' },
       '💾 Nên mở trang từ biểu tượng trên Màn hình chính (Safari → Chia sẻ → Thêm vào MH chính). '

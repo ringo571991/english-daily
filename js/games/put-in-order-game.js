@@ -1,6 +1,7 @@
 // Game · Put in Order: tap the pictures of a procedure in the right sequence
 // (getting dressed, washing hands, packing a school bag…). Long procedures get smaller tiles.
 import { h, shuffle, shakeElement, doneBanner } from '../dom-helpers.js';
+import { playCorrect } from '../sound-effects.js';
 
 const LONG_PROCEDURE = 6;
 
@@ -39,6 +40,8 @@ export function renderPutInOrder(container, procedure) {
       if (next === steps.length) {
         tilesRow.remove();
         container.append(doneBanner('Well done! Now tell every step: "First… Then… Next… After that… Finally…"', start, '🔁 Chơi lại'));
+      } else {
+        playCorrect();
       }
     }
   }

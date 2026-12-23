@@ -1,6 +1,7 @@
 // End of lesson: the parent gives 1–3 stars and picks a praise line; the child gets the topic sticker.
 import { h, navigate } from '../dom-helpers.js';
 import { getTopic } from '../topics/topics-content-index.js';
+import { playCheer } from '../sound-effects.js';
 import { completeTopic } from '../progress-storage.js';
 
 const PRAISES = [
@@ -48,6 +49,7 @@ export function renderReward(app, numberText) {
   }
 
   function give() {
+    playCheer();
     const result = completeTopic(topic.number, stars, topic.sticker);
     const children = [
       result.saved

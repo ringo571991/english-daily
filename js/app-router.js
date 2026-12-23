@@ -2,6 +2,7 @@
 // #/stories · #/stories/12/25
 // Hash routes work on GitHub Pages without any server configuration.
 import { h } from './dom-helpers.js';
+import { startTapSounds } from './sound-effects.js';
 import { requestPersistentStorage } from './progress-storage.js';
 import { renderHome } from './screens/home-map-screen.js';
 import { renderLesson } from './screens/lesson-screen.js';
@@ -54,4 +55,5 @@ function route() {
 
 window.addEventListener('hashchange', route);
 requestPersistentStorage();
+startTapSounds();
 route();

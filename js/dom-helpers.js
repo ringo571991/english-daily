@@ -1,6 +1,8 @@
 // Small DOM helpers shared by every screen. Building nodes with h() (never innerHTML)
 // keeps user-typed text such as the child's name from being parsed as HTML.
 
+import { playCheer, playTryAgain } from './sound-effects.js';
+
 export function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props || {})) {
@@ -42,6 +44,7 @@ export function navigate(hash) {
 }
 
 export function doneBanner(message, onAgain, againLabel = '🔁 Làm lại') {
+  playCheer();
   return h('div', { class: 'done-banner' },
     h('div', { class: 'done-emoji' }, '🎉'),
     h('p', { class: 'done-text' }, message),
@@ -49,6 +52,7 @@ export function doneBanner(message, onAgain, againLabel = '🔁 Làm lại') {
 }
 
 export function shakeElement(el) {
+  playTryAgain();
   el.classList.remove('shake');
   void el.offsetWidth; // restart the CSS animation
   el.classList.add('shake');

@@ -3,6 +3,7 @@
 // word is always shown, then the sentence frame with a blank, then the full model sentence.
 // The parent confirms; cards the child could not say come back later.
 import { h, shuffle, doneBanner, frameWithBlanks } from '../dom-helpers.js';
+import { playCorrect } from '../sound-effects.js';
 import { fullSentence, spaceBeforeAfter } from '../sentence-text.js';
 
 const CARDS_PER_ROUND = 8;
@@ -55,6 +56,7 @@ export function renderPictureTalk(container, topic) {
   function correct() {
     queue.shift();
     said += 1;
+    if (queue.length) playCorrect(); // the last card gets the fanfare instead
     hintLevel = 0;
     draw();
   }

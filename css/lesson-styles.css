@@ -51,6 +51,7 @@
 .word-card.is-flipped { animation: pop .35s ease-out; }
 .card-emoji { font-size: 8rem; line-height: 1; }
 .card-word { font-size: 3.2rem; font-weight: 800; }
+.card-phonetic { color: var(--muted); font-size: 1.7rem; font-weight: 600; font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; }
 .card-hint { color: var(--muted); font-size: 1.2rem; font-weight: 700; }
 .speak-button {
   position: absolute; top: 14px; right: 14px;
@@ -81,6 +82,7 @@
 }
 .question-count { position: absolute; top: 14px; right: 22px; color: var(--muted); font-weight: 800; }
 .question-text { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 800; }
+.question-speak { margin-top: 18px; }
 .answer-hint { font-size: 1.9rem; font-weight: 800; color: var(--good); text-align: center; }
 
 /* Step 5 · My Turn */

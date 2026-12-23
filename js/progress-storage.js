@@ -7,7 +7,7 @@ const STREAK_STICKER = '🏆';
 
 function defaults() {
   return {
-    settings: { childName: '', ttsEnabled: false },
+    settings: { childName: '', ttsEnabled: false, soundEffects: true },
     topics: {},      // { [topicNumber]: { stars, completions, lastDone, missedWords: { word: count } } }
     stickers: [],    // [{ id, emoji, x, y }]  x/y are % on the sticker page, null = not placed yet
     studyDays: [],   // ['2026-12-21', ...]
