@@ -87,6 +87,7 @@ async function loadRoomIndex(name) {
 
 export const loadStoryIndex = () => loadRoomIndex('stories'); // the twelve months of daily stories
 export const loadUnitIndex = () => loadRoomIndex('units'); // the 50 Movers units, `name` only on the ready ones
+export const loadWordBank = () => loadRoomIndex('words'); // word topics; pictures are in words-<topic>
 
 // A month file is about 18 MB, so only the bytes of this one story are downloaded.
 export async function loadStory(month, story) {

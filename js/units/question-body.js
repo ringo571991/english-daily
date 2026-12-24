@@ -1,4 +1,5 @@
-// The sentence and answer area of one question. When solved, the sentence is filled in and read out.
+// The sentence and answer area of one question. When solved, the sentence is filled in and read out
+// (`sound` replaces it when the voice would read it wrongly).
 import { h, frameWithBlanks } from '../dom-helpers.js';
 import { playCorrect } from '../sound-effects.js';
 import { readAloud } from '../speak-word.js';
@@ -20,7 +21,7 @@ export function questionBody(question, onSolved) {
     }
     onSolved(mistakes);
     playCorrect();
-    readAloud(fullAnswer(question).replace(/[–→]/g, ', '));
+    readAloud(question.sound || fullAnswer(question).replace(/[–→]/g, ', '));
   };
 
   return [sentence, question.spell ? spellAnswer(question.answer, solved) : chooseAnswer(question, solved)];

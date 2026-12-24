@@ -1,5 +1,5 @@
 // Hash router: #/ · #/topics · #/lesson/1/2 · #/reward/1 · #/stickers · #/parent · #/movers · #/movers/1/2
-// #/stories · #/stories/12/25 · #/units · #/units/1/2
+// #/stories · #/stories/12/25 · #/units · #/units/1/2 · #/words · #/words/animals · #/grammar · #/grammar/have-got
 // Hash routes work on GitHub Pages without any server configuration.
 import { h } from './dom-helpers.js';
 import { startTapSounds } from './sound-effects.js';
@@ -16,6 +16,10 @@ import { renderStoriesHome } from './screens/stories-home-screen.js';
 import { renderStory } from './screens/story-screen.js';
 import { renderUnitsHome } from './screens/units-home-screen.js';
 import { renderUnit } from './screens/unit-screen.js';
+import { renderWordsHome } from './screens/words-home-screen.js';
+import { renderWordTopic } from './screens/word-topic-screen.js';
+import { renderGrammarHome } from './screens/grammar-home-screen.js';
+import { renderGrammarTopic } from './screens/grammar-topic-screen.js';
 
 const ROUTES = [
   [/^#?\/?$/, renderHome],
@@ -30,6 +34,10 @@ const ROUTES = [
   [/^#\/stories\/(\d+)\/(\d+)$/, renderStory],
   [/^#\/units$/, renderUnitsHome],
   [/^#\/units\/(\d+)(?:\/(\d+))?$/, renderUnit],
+  [/^#\/words$/, renderWordsHome],
+  [/^#\/words\/([a-z]+)$/, renderWordTopic],
+  [/^#\/grammar$/, renderGrammarHome],
+  [/^#\/grammar\/([a-z-]+)$/, renderGrammarTopic],
 ];
 
 let cleanupCurrent = null;

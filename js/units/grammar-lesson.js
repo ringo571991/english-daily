@@ -6,7 +6,10 @@ import { highlighted, plainText } from './highlighted-text.js';
 import { questionBody } from './question-body.js';
 import { renderQuestions } from './unit-questions.js';
 
-export function renderGrammarLesson(stage, { slides, game, pictures, onDone }) {
+// onGameDone runs when the game is finished; onDone when the child leaves the lesson.
+export function renderGrammarLesson(stage, {
+  slides, game, pictures, onDone, onGameDone, doneLabel = '👀 Xem câu mẫu →', skipLabel = 'Bỏ qua bài giảng',
+}) {
   let position = 0;
 
   function go(step) {
@@ -21,37 +24,45 @@ export function renderGrammarLesson(stage, { slides, game, pictures, onDone }) {
     renderQuestions(stage, {
       questions: game,
       pictures,
-      onDone: ({ right, total }) => stage.replaceChildren(
-        doneBanner(`Giỏi quá! ${right} / ${total}`, () => { position = 0; draw(); }, '🔁 Học lại từ đầu'),
-        h('button', { class: 'btn btn-good', onclick: onDone }, '👀 Xem câu mẫu →')),
+      onDone: ({ right, total }) => {
+        onGameDone?.();
+        stage.replaceChildren(
+          doneBanner(`Giỏi quá! ${right} / ${total}`, () => { position = 0; draw(); }, '🔁 Học lại từ đầu'),
+          h('button', { class: 'btn btn-good', onclick: onDone }, doneLabel));
+      },
     });
   }
 
   function draw() {
     const slide = slides[position];
     stage.replaceChildren(
-      h('div', { class: 'movers-card lesson-slide' },
-        h('p', { class: 'step-counter' }, `📘 ${position + 1} / ${slides.length}`),
-        h('h2', { class: 'step-heading' }, slide.title),
-        slide.picture ? h('img', { class: 'unit-picture', src: pictures[slide.picture], alt: '', draggable: 'false' }) : null,
-        slide.say.map((line) => h('p', { class: 'lesson-say' }, highlighted(line))),
-        slide.table ? ruleTable(slide.table) : null,
-        slide.scale ? frequencyScale(slide.scale) : null,
-        slide.formula ? formula(slide) : null,
-        slide.pairs ? h('div', { class: 'lesson-pairs' }, slide.pairs.map(([mark, line, why]) => h('p', {},
-          h('span', {}, mark), h('b', {}, highlighted(line)), h('span', {}, highlighted(why))))) : null,
-        slide.spelling ? h('div', { class: 'lesson-spelling' }, slide.spelling.map(spellingRow)) : null,
-        slide.exceptions ? h('div', { class: 'lesson-table' }, slide.exceptions.map(exceptionRow)) : null,
-        slide.note ? h('p', { class: 'lesson-note' }, '💡 ', highlighted(slide.note)) : null),
+      slideCard(slide, pictures, `📘 ${position + 1} / ${slides.length}`),
       slide.check ? h('div', { class: 'movers-card lesson-check' },
         h('p', { class: 'game-hint' }, '✏️ Thử ngay!'), questionBody(slide.check, () => {})) : '',
       h('div', { class: 'button-row' },
         h('button', { class: 'btn btn-soft', disabled: position === 0, onclick: () => go(-1) }, '← Back'),
         h('button', { class: 'btn btn-good', onclick: () => go(1) }, position === slides.length - 1 ? '🎲 Chơi nào →' : 'Next →')),
-      h('button', { class: 'btn btn-soft btn-small', onclick: onDone }, 'Bỏ qua bài giảng'));
+      h('button', { class: 'btn btn-soft btn-small', onclick: onDone }, skipLabel));
   }
 
   draw();
+}
+
+// One slide. The grammar bank also shows the last slide of a lesson alone, as a summary.
+export function slideCard(slide, pictures, counter) {
+  return h('div', { class: 'movers-card lesson-slide' },
+    counter ? h('p', { class: 'step-counter' }, counter) : null,
+    h('h2', { class: 'step-heading' }, slide.title),
+    slide.picture ? h('img', { class: 'unit-picture', src: pictures[slide.picture], alt: '', draggable: 'false' }) : null,
+    slide.say.map((line) => h('p', { class: 'lesson-say' }, highlighted(line))),
+    slide.table ? ruleTable(slide.table) : null,
+    slide.scale ? frequencyScale(slide.scale) : null,
+    slide.formula ? formula(slide) : null,
+    slide.pairs ? h('div', { class: 'lesson-pairs' }, slide.pairs.map(([mark, line, why]) => h('p', {},
+      h('span', {}, mark), h('b', {}, highlighted(line)), h('span', {}, highlighted(why))))) : null,
+    slide.spelling ? h('div', { class: 'lesson-spelling' }, slide.spelling.map(spellingRow)) : null,
+    slide.exceptions ? h('div', { class: 'lesson-table' }, slide.exceptions.map(exceptionRow)) : null,
+    slide.note ? h('p', { class: 'lesson-note' }, '💡 ', highlighted(slide.note)) : null);
 }
 
 function ruleTable(rows) {
@@ -62,10 +73,12 @@ function ruleTable(rows) {
       speakButton(plainText(example).replace('→', ', '), { className: 'grammar-speak' }), h('span', {}, highlighted(example))))));
 }
 
-// A word that looks as if it follows the rule but does not, with the reason.
+// A word that looks as if it follows the rule but does not, with the reason. The English voice skips Vietnamese parts.
+const VIETNAMESE = /[à-ỹăđơư]/i;
 function exceptionRow([word, result, why]) {
+  const spoken = [word, plainText(result)].filter((part) => !VIETNAMESE.test(part)).join(', ');
   return h('div', { class: 'lesson-rule lesson-exception' },
-    speakButton(`${word}, ${plainText(result)}`, { className: 'grammar-speak' }),
+    spoken ? speakButton(spoken, { className: 'grammar-speak' }) : h('span', {}),
     h('span', {}, `${word} → `, h('b', {}, highlighted(result))),
     h('span', { class: 'lesson-why' }, highlighted(why)));
 }

@@ -14,6 +14,8 @@ function defaults() {
     movers: {},      // { '<week>-<part>': times finished }
     stories: {},     // { '<month>-<day>': times finished }
     units: {},       // { [unit]: { steps: ['words', ...], stars, score, completions, lastDone, missedWords } }
+    words: {},       // word bank: { [word]: true = known, false = missed in the last quiz }
+    grammar: {},     // grammar bank: { [topic]: true } once its game was finished
   };
 }
 
@@ -93,6 +95,21 @@ export function completePrivateLesson(room, id) {
   const streakSticker = markStudyDay(progress, todayKey());
   saveProgress(progress);
   return { streakSticker };
+}
+
+// `asked` and `missed` are the words of one word-bank quiz.
+export function recordWordQuiz(asked, missed) {
+  const progress = loadProgress();
+  for (const word of asked) progress.words[word] = !missed.includes(word);
+  markStudyDay(progress, todayKey());
+  saveProgress(progress);
+}
+
+export function completeGrammar(key) {
+  const progress = loadProgress();
+  progress.grammar[key] = true;
+  markStudyDay(progress, todayKey());
+  saveProgress(progress);
 }
 
 // Remembers a finished step, so a unit can be spread over several days.
