@@ -1,0 +1,56 @@
+/* Word bank and grammar bank: topic lists, word cards, search results, verb table. */
+.bank { width: 100%; max-width: 1200px; margin: 0 auto; padding: 8px 32px calc(40px + env(safe-area-inset-bottom)); }
+.bank-legend { width: 100%; max-width: 1200px; margin: 0 auto 14px; padding: 0 32px; font-size: 1.1rem; font-weight: 700; }
+.bank-group { font-size: 1.5rem; margin: 24px 0 14px; }
+.bank section:first-child .bank-group { margin-top: 0; }
+.bank-topics { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.bank-topic {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; min-height: 116px;
+  border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 0 var(--soft-shadow);
+  font-size: 1.1rem; font-weight: 700; text-decoration: none; color: #4b5160;
+}
+.bank-topic strong { font-size: 1.35rem; line-height: 1.25; color: var(--ink); }
+.bank-topic:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--soft-shadow); }
+.bank-topic.is-review { background: #fff3c4; }
+.bank-count { margin-top: auto; font-size: 1rem; }
+.bank-done { position: absolute; top: 10px; right: 12px; font-size: 1.2rem; }
+.bank-hippo { position: absolute; top: 10px; left: 12px; font-size: 1.1rem; }
+.bank-units { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; font-weight: 700; }
+
+.word-search {
+  width: min(620px, 100%); min-height: 60px; padding: 0 24px; border: 3px solid var(--soft-shadow); border-radius: 999px;
+  background: var(--card); color: var(--ink); font-size: 1.2rem; font-weight: 700;
+}
+.word-results { width: min(900px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.word-result {
+  display: grid; grid-template-columns: 44px 1fr 1.2fr auto; align-items: center; gap: 14px; padding: 10px 16px;
+  border-radius: 18px; background: var(--card); font-size: 1.15rem; font-weight: 600;
+}
+.word-result b { font-size: 1.3rem; margin-right: 10px; }
+.word-result small, .bank-card small { color: var(--muted); font-size: 1rem; }
+
+.word-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.bank-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px 62px;
+  border-radius: 24px; background: var(--card); box-shadow: 0 5px 0 var(--soft-shadow); text-align: center; cursor: pointer;
+}
+.bank-card img { height: 120px; max-width: 100%; object-fit: contain; border-radius: 12px; }
+.bank-emoji { height: 120px; display: grid; place-items: center; font-size: 5rem; line-height: 1; }
+.bank-emoji.is-group { font-size: 3.4rem; white-space: nowrap; }
+.bank-example { min-height: 120px; padding: 14px 4px 0; display: grid; place-items: center; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.bank-card b { font-size: 1.35rem; margin-top: auto; }
+.bank-meaning { min-height: 1.4em; font-weight: 700; color: var(--primary-shadow); visibility: hidden; }
+.bank-card.is-open .bank-meaning, .shows-meanings .bank-meaning { visibility: visible; }
+.bank-card .grammar-speak { position: absolute; bottom: 12px; }
+
+.verb-card { max-width: 1000px; }
+.verb-table { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.verb-table p { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 18px; background: var(--bg); text-align: left; }
+.verb-table b { display: block; font-size: 1.25rem; }
+.verb-table small { font-size: 1rem; font-weight: 600; }
+
+@media (max-width: 600px) {
+  .bank { padding-inline: 16px; }
+  .word-grid { grid-template-columns: 1fr 1fr; }
+  .word-result { grid-template-columns: 44px 1fr; }
+}
